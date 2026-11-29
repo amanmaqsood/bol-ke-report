@@ -4,6 +4,8 @@
 
 Bol Ke Report is a voice-first prototype for the *Public infrastructure and civic services* track of the India Runs on Voice hackathon (Scaler × Wispr Flow). Built during the hackathon, 29–30 November 2026.
 
+**[Live demo](https://bol-ke-report.vercel.app)** · **[Pitch deck (PDF)](docs/Bol-Ke-Report-Pitch-Deck.pdf)** · **[Demo video script](docs/video/SCRIPT.md)**
+
 > Independent prototype. It is not a Government of India service and is not connected to the National Cyber Crime Reporting Portal, the 1930 helpline, any bank or the police. Report registration, bank holds and case progress are simulated. For a real fraud, call **1930** or use **cybercrime.gov.in**.
 
 ![Home screen](docs/home.png)

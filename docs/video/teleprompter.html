@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bol Ke Report · Teleprompter</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  :root { --size: 54px; --speed: 1; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: #0b1220; color: #f8f5ee; font-family: "Geist", system-ui, sans-serif; height: 100%; overflow: hidden; }
+  #stage { height: 100%; overflow: hidden; position: relative; }
+  #scroll { padding: 46vh 12vw 70vh; transition: transform .1s linear; }
+  .mirror #scroll { transform: scaleX(-1); }
+  .block { margin-bottom: 1.4em; }
+  .time { font-family: "Geist Mono", monospace; font-size: calc(var(--size) * .36); color: #ffb066; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .4em; }
+  .show { font-size: calc(var(--size) * .42); color: #8fa3c7; margin: .2em 0 .5em; }
+  .show::before { content: "SHOW  "; color: #7c5cf0; font-weight: 700; letter-spacing: .1em; }
+  .say { font-size: var(--size); font-weight: 600; line-height: 1.32; color: #fff; }
+  .app { font-size: calc(var(--size) * .78); font-weight: 700; line-height: 1.3; color: #ffb066; background: rgba(247,130,27,.10); border-left: 6px solid #f7821b; padding: .35em .6em; border-radius: 10px; margin: .4em 0; }
+  .app::before { content: "SAY TO THE APP  "; display: block; font-size: .38em; letter-spacing: .14em; color: #f7a35c; font-weight: 600; }
+  .wait { font-size: calc(var(--size) * .4); color: #6ee7a0; margin: .3em 0; }
+  .wait::before { content: "◷ "; }
+  #guide { position: fixed; left: 0; right: 0; top: 44vh; height: 3px; background: linear-gradient(90deg, transparent, #f7821b 20%, #22c55e 80%, transparent); opacity: .65; pointer-events: none; }
+  #guide::before, #guide::after { content: "▶"; position: absolute; top: -14px; color: #f7821b; font-size: 22px; left: 3vw; }
+  #guide::after { content: "◀"; left: auto; right: 3vw; }
+  #hud { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; background: rgba(15,23,41,.85); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(10px); padding: 10px 14px; border-radius: 999px; font-size: 15px; color: #cbd5e1; }
+  #hud button { background: rgba(255,255,255,.08); color: #fff; border: 0; border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+  #hud button.primary { background: linear-gradient(#ff9a3d, #ea6c06); }
+  #clock { font-family: "Geist Mono", monospace; color: #ffb066; min-width: 64px; text-align: center; }
+  .fade-top, .fade-bottom { position: fixed; left: 0; right: 0; height: 22vh; pointer-events: none; }
+  .fade-top { top: 0; background: linear-gradient(#0b1220, transparent); }
+  .fade-bottom { bottom: 0; background: linear-gradient(transparent, #0b1220); }
+  #hint { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); font-size: 14px; color: #64748b; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="scroll">
+
+    <div class="block"><div class="time">0:00 · Hook</div><div class="show">Home page, phone animation playing</div>
+      <p class="say">Last year Indians filed nineteen lakh financial fraud complaints and reported losing over twenty-two thousand crore rupees.</p>
+      <p class="say">And that only counts the people who managed to finish the form.</p></div>
+
+    <div class="block"><div class="time">0:14 · Problem</div><div class="show">Slowly scroll to “What happens after you speak”</div>
+      <p class="say">That form asks a frightened person to pick a legal category and fill forty-seven fields, in English, before they can even say what happened.</p>
+      <p class="say">Most people just call a relative for help. By then the money has moved.</p></div>
+
+    <div class="block"><div class="time">0:30 · Product</div><div class="show">Scroll up, hover on “Tap and speak”</div>
+      <p class="say">This is Bol Ke Report. You report fraud by speaking, in Hindi, English or both.</p></div>
+
+    <div class="block"><div class="time">0:38 · Live voice report</div><div class="show">Click “Tap and speak”, then press the big mic</div>
+      <p class="app">Telegram pe job ke liye atharah hazaar PhonePe se bhej diye aaj subah, rahul dot k at the rate ybl ko.</p>
+      <p class="wait">Wait for the facts and the read-back</p>
+      <p class="say">It pulled out the amount, the app, where it started, when, and the UPI ID, and it reads every fact back to me.</p>
+      <p class="wait">When it asks “Is this right?”</p>
+      <p class="app">Nahi, atharah hazaar nahi, aath hazaar.</p>
+      <p class="say">I can correct it just by speaking.</p>
+      <p class="wait">Amount changes to ₹8,000</p>
+      <p class="app">Haan.</p></div>
+
+    <div class="block"><div class="time">1:20 · Proof</div><div class="show">Click “Use the sample receipt”</div>
+      <p class="say">One screenshot. It reads the UTR, fingerprints the image so it can’t be altered, and it notices the amount doesn’t match what I said.</p>
+      <div class="show">Click ₹18,000 in the mismatch box, then Continue</div></div>
+
+    <div class="block"><div class="time">1:38 · Review and send</div><div class="show">Complaint, legal sections, “next hour” steps</div>
+      <p class="say">The complaint is written only from facts I confirmed. The legal sections come from a fixed table, never from the AI.</p>
+      <p class="say">And it tells me exactly what to do in the next hour.</p>
+      <div class="show">Click “Or say haan, bhejo”</div>
+      <p class="app">Haan, bhejo.</p>
+      <p class="wait">REGISTERED stamp lands</p>
+      <p class="say">Registered. It reads my reference number aloud. In this prototype, the bank and police steps are simulated and clearly labelled.</p></div>
+
+    <div class="block"><div class="time">2:02 · Scam Radar</div><div class="show">Click Scam Radar, press the mic</div>
+      <p class="app">rahul dot k at the rate ybl</p>
+      <p class="say">Before you pay, ask. My report now warns the next person who is about to send money to the same ID.</p></div>
+
+    <div class="block"><div class="time">2:20 · Under the hood</div><div class="show">Home page, “Say it in Hinglish” table</div>
+      <p class="say">It’s built for real Indian speech: noise, accents and mixed languages. If someone says an OTP out loud, it’s removed.</p>
+      <p class="say">Every AI step has a fallback, so the whole app even runs without an API key, with one Docker command.</p></div>
+
+    <div class="block"><div class="time">2:38 · Close</div><div class="show">Dark “Money left your account” banner</div>
+      <p class="say">We’ll start with one district cyber cell, and grow through the people who already help victims: families, WhatsApp groups and bank staff.</p>
+      <p class="say">Bol Ke Report. Ek vaakya kaafi hai. One sentence is enough.</p></div>
+
+    <div class="block"><div class="time">End · stop recording</div></div>
+  </div>
+</div>
+<div class="fade-top"></div><div class="fade-bottom"></div>
+<div id="guide"></div>
+<div id="hint">Space start/pause · ↑↓ speed · +/− text size · M mirror · R restart</div>
+<div id="hud">
+  <button id="play" class="primary">Start</button>
+  <button id="slower">−</button><span id="spd">1.0×</span><button id="faster">+</button>
+  <button id="small">A−</button><button id="big">A+</button>
+  <button id="mirror">Mirror</button><button id="restart">Restart</button>
+  <span id="clock">0:00</span>
+</div>
+<script>
+  const scroll = document.getElementById("scroll");
+  let y = 0, speed = 1, playing = false, last = 0, elapsed = 0, size = 54;
+  const px = 38; // pixels per second at 1x, tuned for ~150 words a minute
+  function render() { scroll.style.transform = (document.body.classList.contains("mirror") ? "scaleX(-1) " : "") + `translateY(${-y}px)`; }
+  function tick(t) {
+    if (playing) {
+      const dt = last ? (t - last) / 1000 : 0;
+      y = Math.min(y + px * speed * dt, scroll.scrollHeight);
+      elapsed += dt;
+      const s = Math.floor(elapsed);
+      document.getElementById("clock").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      render();
+    }
+    last = t;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  const setSpeed = (v) => { speed = Math.max(0.3, Math.min(3, Math.round(v * 10) / 10)); document.getElementById("spd").textContent = speed.toFixed(1) + "×"; };
+  const toggle = () => { playing = !playing; document.getElementById("play").textContent = playing ? "Pause" : "Start"; };
+  const setSize = (v) => { size = Math.max(30, Math.min(96, v)); document.documentElement.style.setProperty("--size", size + "px"); };
+  const restart = () => { y = 0; elapsed = 0; playing = false; document.getElementById("play").textContent = "Start"; document.getElementById("clock").textContent = "0:00"; render(); };
+  document.getElementById("play").onclick = toggle;
+  document.getElementById("faster").onclick = () => setSpeed(speed + 0.1);
+  document.getElementById("slower").onclick = () => setSpeed(speed - 0.1);
+  document.getElementById("big").onclick = () => setSize(size + 6);
+  document.getElementById("small").onclick = () => setSize(size - 6);
+  document.getElementById("mirror").onclick = () => { document.body.classList.toggle("mirror"); render(); };
+  document.getElementById("restart").onclick = restart;
+  addEventListener("keydown", (e) => {
+    if (e.code === "Space") { e.preventDefault(); toggle(); }
+    if (e.key === "ArrowUp") setSpeed(speed + 0.1);
+    if (e.key === "ArrowDown") setSpeed(speed - 0.1);
+    if (e.key === "+" || e.key === "=") setSize(size + 6);
+    if (e.key === "-") setSize(size - 6);
+    if (e.key === "m" || e.key === "M") { document.body.classList.toggle("mirror"); render(); }
+    if (e.key === "r" || e.key === "R") restart();
+  });
+  addEventListener("wheel", (e) => { y = Math.max(0, y + e.deltaY); render(); }, { passive: true });
+</script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Bol Ke Report: pitch deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@500;600&family=Noto+Sans+Devanagari:wght@500;700;800&display=block" rel="stylesheet" />
+<style>
+  @page { size: 1920px 1080px; margin: 0; }
+  :root {
+    --ink: #0f1729; --muted: #5b6475; --paper: #fbfaf7; --paper2: #f3f1ec; --line: #ebe8e1;
+    --saffron: #f7821b; --saffron-deep: #c2570a; --saffron-soft: #fff1e3;
+    --green: #15803d; --mint: #22c55e; --green-soft: #e7f8ee;
+    --violet: #7c5cf0; --violet-soft: #f1edff; --sky: #3b82f6; --sky-soft: #eaf2ff;
+    --red: #dc2626; --red-soft: #fdecec;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e6df; }
+  body { font-family: "Geist", "Noto Sans Devanagari", system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .deva { font-family: "Noto Sans Devanagari", "Geist", sans-serif; }
+  .mono { font-family: "Geist Mono", ui-monospace, monospace; }
+  .slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; background: var(--paper); page-break-after: always; break-after: page; padding: 96px 120px; }
+  .slide:last-child { page-break-after: auto; }
+  .glow::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(900px 600px at 0% 0%, rgba(255,154,61,.20), transparent 60%),
+                radial-gradient(800px 640px at 100% 10%, rgba(34,197,94,.14), transparent 62%),
+                radial-gradient(700px 460px at 60% 100%, rgba(124,92,240,.08), transparent 60%); }
+  .dark { background: var(--ink); color: #fff; }
+  .rel { position: relative; z-index: 1; }
+  .eyebrow { font-size: 22px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--saffron-deep); }
+  .dark .eyebrow { color: #ffb066; }
+  h1 { font-size: 132px; font-weight: 900; letter-spacing: -.045em; line-height: .95; }
+  h2 { font-size: 78px; font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
+  h3 { font-size: 34px; font-weight: 700; letter-spacing: -.015em; line-height: 1.15; }
+  p, li { font-size: 28px; line-height: 1.45; color: var(--muted); }
+  .dark p, .dark li { color: rgba(255,255,255,.72); }
+  .lead { font-size: 34px; line-height: 1.4; color: var(--muted); }
+  .grad { background: linear-gradient(90deg, #c2570a, #f7821b 55%, #e0a100); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .card { background: #fff; border: 1.5px solid var(--line); border-radius: 30px; box-shadow: 0 2px 4px rgba(15,23,41,.04), 0 24px 50px -24px rgba(15,23,41,.22); }
+  .pill { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 10px 22px; font-size: 22px; font-weight: 600; }
+  .num { position: absolute; right: 120px; bottom: 64px; font-size: 20px; color: var(--muted); font-weight: 600; letter-spacing: .08em; }
+  .dark .num { color: rgba(255,255,255,.45); }
+  .brand { position: absolute; left: 120px; bottom: 60px; display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700; color: var(--ink); }
+  .dark .brand { color: #fff; }
+  .mark { width: 30px; height: 30px; }
+  .bubble { background: var(--violet-soft); border-radius: 28px 28px 28px 8px; padding: 24px 30px; font-size: 30px; color: var(--ink); font-weight: 500; }
+  .shot { border-radius: 22px; border: 1.5px solid var(--line); box-shadow: 0 30px 70px -30px rgba(15,23,41,.45); display: block; }
+  .tile { width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; font-size: 34px; font-weight: 800; }
+  .row { display: flex; gap: 32px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { text-align: left; padding: 17px 24px; font-size: 25px; line-height: 1.35; border-bottom: 1.5px solid var(--line); vertical-align: top; }
+  th { font-size: 20px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  td b { color: var(--ink); }
+  .art { position: absolute; mix-blend-mode: multiply; }
+  .chip { display: inline-block; border-radius: 14px; padding: 8px 16px; font-weight: 600; font-size: 25px; }
+  .wave span { display: inline-block; width: 9px; border-radius: 9px; background: linear-gradient(#ff9a3d, #22c55e); margin-right: 7px; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Cover -->
+<section class="slide glow">
+  <svg class="rel" viewBox="0 0 1680 300" style="position:absolute;left:0;right:0;bottom:120px;width:100%;opacity:.55" aria-hidden="true">
+    <path d="M0 150 Q 105 40 210 150 T 420 150 T 630 150 T 840 150 T 1050 150 T 1260 150 T 1470 150 T 1680 150" fill="none" stroke="#ff9a3d" stroke-width="3" stroke-opacity=".6"/>
+    <path d="M0 170 Q 140 260 280 170 T 560 170 T 840 170 T 1120 170 T 1400 170 T 1680 170" fill="none" stroke="#7c5cf0" stroke-width="2" stroke-opacity=".35"/>
+  </svg>
+  <div class="rel" style="display:flex;align-items:center;gap:16px">
+    <svg class="mark" viewBox="0 0 32 32" style="width:52px;height:52px"><defs><linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3d"/><stop offset="1" stop-color="#ea6c06"/></linearGradient></defs><g fill="url(#m1)"><rect x="2" y="12" width="4" height="8" rx="2"/><rect x="8.5" y="6" width="4" height="20" rx="2"/><rect x="15" y="10" width="4" height="12" rx="2"/><rect x="21.5" y="3" width="4" height="26" rx="2"/><rect x="28" y="12.5" width="3" height="7" rx="1.5" opacity=".7"/></g></svg>
+    <span style="font-size:40px;font-weight:800;letter-spacing:-.02em">Bol Ke Report</span>
+    <span class="pill" style="margin-left:24px;background:#fff;border:1.5px solid var(--line);color:var(--muted)">Civic services track · India Runs on Voice</span>
+  </div>
+  <h1 class="rel" style="margin-top:110px">Report fraud<br><span class="grad">by speaking.</span></h1>
+  <p class="rel lead" style="margin-top:40px;max-width:1000px">A voice-first way for anyone in India to report online money fraud in Hindi, English or Hinglish. You speak, it reads every fact back, and it writes the complaint.</p>
+  <img class="art" src="../../public/art3d/mic.png" style="right:120px;top:170px;width:520px" alt="" />
+  <img class="art" src="../../public/art3d/shield.png" style="right:560px;top:600px;width:200px" alt="" />
+  <img class="art" src="../../public/art3d/coins.png" style="right:90px;top:640px;width:210px" alt="" />
+  <div class="rel" style="position:absolute;left:120px;bottom:80px;display:flex;gap:56px;font-size:24px;color:var(--muted)">
+    <span><b style="color:var(--ink)">Aman Maqsood</b> · solo builder</span>
+    <span class="mono">bol-ke-report.vercel.app</span>
+    <span class="mono">github.com/amanmaqsood/bol-ke-report</span>
+  </div>
+</section>
+
+<!-- 2 · The first hour -->
+<section class="slide">
+  <p class="eyebrow">The problem</p>
+  <h2 style="margin-top:22px;max-width:1300px">Money leaves in seconds. Reporting it takes far longer.</h2>
+  <div class="grid3" style="margin-top:56px">
+    <div class="card" style="padding:48px">
+      <p style="font-size:24px">Financial fraud complaints on the national portal, 2024</p>
+      <div style="font-size:120px;font-weight:900;letter-spacing:-.04em;color:var(--saffron-deep);margin-top:18px">19 lakh</div>
+    </div>
+    <div class="card" style="padding:48px">
+      <p style="font-size:24px">Reported lost by Indians to cyber fraud, 2024</p>
+      <div style="font-size:96px;font-weight:900;letter-spacing:-.045em;margin-top:24px;white-space:nowrap">₹22,845 cr</div>
+    </div>
+    <div class="card" style="padding:48px;background:var(--ink);border-color:var(--ink)">
+      <p style="font-size:24px;color:rgba(255,255,255,.7)">Screens and fields in the online form we walked through</p>
+      <div style="font-size:120px;font-weight:900;letter-spacing:-.04em;color:#ffb066;margin-top:18px">13 · 47</div>
+    </div>
+  </div>
+  <p style="margin-top:44px;max-width:1500px">A bank can only try to hold the money if the complaint reaches it quickly. But the form asks a frightened person to choose a legal category and fill in identity details, in English, before they can say what happened. These counts only include people who finished a complaint.</p>
+  <p style="position:absolute;left:120px;bottom:44px;font-size:19px">Source: Ministry of Home Affairs, Lok Sabha Unstarred Question 344, 22 July 2025.</p>
+  <span class="num">02</span>
+</section>
+
+<!-- 3 · Today vs Bol Ke Report -->
+<section class="slide glow">
+  <p class="eyebrow rel">What happens today</p>
+  <h2 class="rel" style="margin-top:22px;max-width:1400px">The workaround is a relative, a cyber café, or giving up.</h2>
+  <div class="grid2 rel" style="margin-top:64px;gap:48px">
+    <div class="card" style="padding:52px">
+      <span class="pill" style="background:var(--red-soft);color:var(--red)">Today</span>
+      <ul style="margin-top:30px;list-style:none;display:grid;gap:22px">
+        <li>❶ &nbsp;Call 1930, often get told to also file online</li>
+        <li>❷ &nbsp;Pick a legal category you have never heard of</li>
+        <li>❸ &nbsp;Type identity details before the story</li>
+        <li>❹ &nbsp;Wait for a son, nephew or cyber café to help</li>
+        <li>❺ &nbsp;By then the money has moved through several accounts</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:52px;border:2px solid #cdebd8">
+      <span class="pill" style="background:var(--green-soft);color:var(--green)">With Bol Ke Report</span>
+      <div class="bubble" style="margin-top:30px">“Telegram pe job ke liye 18000 PhonePe se bhej diye aaj subah, rahul.k@ybl ko”</div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:28px">
+        <span class="chip" style="background:var(--saffron-soft);color:var(--saffron-deep)">₹18,000</span>
+        <span class="chip" style="background:var(--violet-soft);color:var(--violet)">PhonePe</span>
+        <span class="chip" style="background:var(--sky-soft);color:var(--sky)">Telegram</span>
+        <span class="chip" style="background:var(--saffron-soft);color:var(--saffron-deep)">Today, morning</span>
+        <span class="chip mono" style="background:var(--green-soft);color:var(--green)">rahul.k@ybl</span>
+      </div>
+      <p style="margin-top:28px">One sentence, read back, confirmed with “haan”. A finished complaint in about two minutes.</p>
+    </div>
+  </div>
+  <span class="num rel">03</span>
+</section>
+
+<!-- 4 · Insight -->
+<section class="slide dark">
+  <svg viewBox="0 0 1920 1080" style="position:absolute;inset:0;opacity:.18" aria-hidden="true">
+    <circle cx="1600" cy="200" r="420" fill="#f7821b" filter="blur(0)" opacity=".35"/>
+    <circle cx="300" cy="1000" r="380" fill="#22c55e" opacity=".25"/>
+  </svg>
+  <p class="eyebrow rel">The core insight</p>
+  <h2 class="rel" style="margin-top:22px;max-width:1500px;color:#fff">People can always say what happened. The form asks them to classify it first.</h2>
+  <div class="grid3 rel" style="margin-top:80px">
+    <div>
+      <div style="font-size:26px;font-weight:700;color:#ffb066;letter-spacing:.08em">PROVEN</div>
+      <h3 style="margin-top:14px;color:#fff">People already report</h3>
+      <p style="margin-top:14px">19 lakh complaints a year show the demand. Victims already tell the story out loud to whoever helps them.</p>
+    </div>
+    <div>
+      <div style="font-size:26px;font-weight:700;color:#ffb066;letter-spacing:.08em">BETTER</div>
+      <h3 style="margin-top:14px;color:#fff">Story first, by voice</h3>
+      <p style="margin-top:14px">Speak in your own words. The app extracts the facts, reads them back and fixes them by voice. Legal sections come from a fixed table.</p>
+    </div>
+    <div>
+      <div style="font-size:26px;font-weight:700;color:#ffb066;letter-spacing:.08em">NEW</div>
+      <h3 style="margin-top:14px;color:#fff">One report warns the next person</h3>
+      <p style="margin-top:14px">Every confirmed UPI ID feeds Scam Radar, so the next person can ask “is this safe?” before paying.</p>
+    </div>
+  </div>
+  <div class="brand rel"><span>Bol Ke Report</span></div>
+  <span class="num rel">04</span>
+</section>
+
+<!-- 5 · Solution -->
+<section class="slide glow">
+  <div class="rel" style="display:grid;grid-template-columns:640px 1fr;gap:64px;align-items:center;height:100%">
+    <div>
+      <p class="eyebrow">The solution</p>
+      <h2 style="margin-top:22px">Four steps.<br>All by voice.</h2>
+      <ol style="margin-top:44px;list-style:none;display:grid;gap:26px">
+        <li style="display:flex;gap:22px"><span class="tile" style="background:var(--saffron-soft);color:var(--saffron-deep)">1</span><span><b style="color:var(--ink)">Speak.</b> One tap. Hindi, English or both. 90-second cap.</span></li>
+        <li style="display:flex;gap:22px"><span class="tile" style="background:var(--violet-soft);color:var(--violet)">2</span><span><b style="color:var(--ink)">Hear it back.</b> Each fact read aloud; say “haan” or “nahi, 8000”.</span></li>
+        <li style="display:flex;gap:22px"><span class="tile" style="background:var(--sky-soft);color:var(--sky)">3</span><span><b style="color:var(--ink)">Add proof.</b> Screenshot fingerprinted, 12-digit UTR checked.</span></li>
+        <li style="display:flex;gap:22px"><span class="tile" style="background:var(--green-soft);color:var(--green)">4</span><span><b style="color:var(--ink)">Send.</b> Draft from confirmed facts only; say “haan, bhejo”.</span></li>
+      </ol>
+    </div>
+    <div style="position:relative;height:820px">
+      <img class="shot" src="img/home.jpg" style="position:absolute;right:0;top:0;width:1000px" alt="Bol Ke Report home page with the animated speech-to-facts hero" />
+      <img class="shot" src="img/facts.jpg" style="position:absolute;left:-20px;bottom:0;width:720px" alt="Facts step showing amount, app, platform, date and UPI ID cards" />
+    </div>
+  </div>
+  <span class="num rel">05</span>
+</section>
+
+<!-- 6 · Why voice -->
+<section class="slide">
+  <p class="eyebrow">Why voice comes first</p>
+  <h2 style="margin-top:22px;max-width:1500px">Voice is the whole interface.</h2>
+  <div class="grid4" style="margin-top:70px">
+    <div class="card" style="padding:40px">
+      <img src="../../public/art3d/mic.png" style="width:120px;mix-blend-mode:multiply" alt="" />
+      <h3 style="margin-top:14px">Panic</h3>
+      <p style="margin-top:12px;font-size:25px">A scared person can talk. Typing a long English form while panicking is where people give up.</p>
+    </div>
+    <div class="card" style="padding:40px">
+      <img src="../../public/art3d/document.png" style="width:120px;mix-blend-mode:multiply" alt="" />
+      <h3 style="margin-top:14px">Read-back loop</h3>
+      <p style="margin-top:12px;font-size:25px">The app speaks every fact back. Large amounts are read twice and UPI IDs are spelled out.</p>
+    </div>
+    <div class="card" style="padding:40px">
+      <img src="../../public/art3d/phone.png" style="width:120px;mix-blend-mode:multiply" alt="" />
+      <h3 style="margin-top:14px">Family filing</h3>
+      <p style="margin-top:12px;font-size:25px">“Main mummy ke liye bhar raha hoon.” The parent tells the story and gives consent in their own voice.</p>
+    </div>
+    <div class="card" style="padding:40px">
+      <img src="../../public/art3d/shield.png" style="width:120px;mix-blend-mode:multiply" alt="" />
+      <h3 style="margin-top:14px">Safety</h3>
+      <p style="margin-top:12px;font-size:25px">Say an OTP, PIN or Aadhaar number and it is removed before it goes anywhere, with a spoken warning.</p>
+    </div>
+  </div>
+  <span class="num">06</span>
+</section>
+
+<!-- 7 · How India speaks -->
+<section class="slide glow">
+  <div class="rel" style="display:grid;grid-template-columns:1fr 1fr;gap:72px">
+    <div>
+      <p class="eyebrow">Built for how India speaks</p>
+      <h2 style="margin-top:22px">Real speech is messy. The app is built for it.</h2>
+      <table style="margin-top:44px">
+        <tr><td><b>Noise</b></td><td>Measures the noise floor; asks to move closer; types for you after two misses</td></tr>
+        <tr><td><b>Accents</b></td><td>Vocabulary hints: PhonePe, @ybl, hazaar, lakh, UTR, KYC</td></tr>
+        <tr><td><b>Mixed languages</b></td><td>Hindi, English and Hinglish in one sentence, Latin or Devanagari</td></tr>
+        <tr><td><b>Mishearing</b></td><td>No fact saved until confirmed; the speaker’s own digits win</td></tr>
+        <tr><td><b>No key or outage</b></td><td>Browser speech and rule-based extraction keep the flow working</td></tr>
+      </table>
+    </div>
+    <div class="card" style="padding:16px 0;align-self:center">
+      <table>
+        <tr><th style="padding-left:40px">They say</th><th>We read</th></tr>
+        <tr><td style="padding-left:40px">“atharah hazaar”</td><td class="mono" style="color:var(--green);font-weight:600">₹18,000</td></tr>
+        <tr><td style="padding-left:40px">“dedh lakh”</td><td class="mono" style="color:var(--green);font-weight:600">₹1,50,000</td></tr>
+        <tr><td style="padding-left:40px" class="deva">“अठारह हज़ार”</td><td class="mono" style="color:var(--green);font-weight:600">₹18,000</td></tr>
+        <tr><td style="padding-left:40px">“rahul dot k at the rate ybl”</td><td class="mono" style="color:var(--green);font-weight:600">rahul.k@ybl</td></tr>
+        <tr><td style="padding-left:40px">“kal shaam 6 baje”</td><td class="mono" style="color:var(--green);font-weight:600">Yesterday 18:00</td></tr>
+        <tr><td style="padding-left:40px">“nahi, 18000 nahi, 8000”</td><td class="mono" style="color:var(--green);font-weight:600">amount → ₹8,000</td></tr>
+        <tr><td style="padding-left:40px;border:0">“OTP 482913”</td><td class="mono" style="color:var(--red);font-weight:600;border:0">OTP [hidden]</td></tr>
+      </table>
+    </div>
+  </div>
+  <span class="num rel">07</span>
+</section>
+
+<!-- 8 · Product walkthrough -->
+<section class="slide">
+  <p class="eyebrow">The working prototype</p>
+  <h2 style="margin-top:22px">From proof to a registered report.</h2>
+  <div class="grid3" style="margin-top:56px;gap:36px">
+    <div><img class="shot" src="img/proof.jpg" style="width:100%" alt="Proof step with sample receipt, UTR check and SHA-256 fingerprint" /><h3 style="margin-top:26px">Proof, sealed</h3><p style="margin-top:8px;font-size:24px">UTR, amount and payee read from the screenshot. Mismatches with what was said are flagged.</p></div>
+    <div><img class="shot" src="img/review.jpg" style="width:100%" alt="Review step with AI-drafted complaint and fixed legal sections" /><h3 style="margin-top:26px">Complaint, drafted</h3><p style="margin-top:8px;font-size:24px">Written only from confirmed facts. BNS and IT Act sections from a fixed table, never the model.</p></div>
+    <div><img class="shot" src="img/track.jpg" style="width:100%" alt="Track page with registered stamp and recovery timeline" /><h3 style="margin-top:26px">Registered and tracked</h3><p style="margin-top:8px;font-size:24px">Reference read aloud digit by digit. Bank hold and tracing shown as a timeline (simulated).</p></div>
+  </div>
+  <span class="num">08</span>
+</section>
+
+<!-- 9 · Moat -->
+<section class="slide glow">
+  <div class="rel" style="display:grid;grid-template-columns:1fr 820px;gap:72px;align-items:center">
+    <div>
+      <p class="eyebrow">What makes it hard to copy</p>
+      <h2 style="margin-top:18px;font-size:62px">A knowledge base and a network that grow with every report.</h2>
+      <div style="display:grid;gap:22px;margin-top:34px">
+        <div style="display:flex;gap:26px;align-items:flex-start"><img src="../../public/art3d/book.png" style="width:110px;mix-blend-mode:multiply" alt="" /><div><h3>Scam Playbook</h3><p style="margin-top:8px">Nine fraud patterns, from task scams to “digital arrest”: how each works, its red flags, and what to do in the first hour. It drives extraction, next steps and warnings.</p></div></div>
+        <div style="display:flex;gap:26px;align-items:flex-start"><img src="../../public/art3d/radar.png" style="width:110px;mix-blend-mode:multiply" alt="" /><div><h3>Scam Radar</h3><p style="margin-top:8px">Confirmed UPI IDs become early warnings. “Before you pay, ask” turns one victim’s report into the next person’s protection.</p></div></div>
+        <div style="display:flex;gap:26px;align-items:flex-start"><img src="../../public/art3d/shield.png" style="width:110px;mix-blend-mode:multiply" alt="" /><div><h3>Trust by design</h3><p style="margin-top:8px">The model reads and drafts. It never picks the law, submits anything or touches money.</p></div></div>
+      </div>
+    </div>
+    <img class="shot" src="img/radar.jpg" style="width:820px" alt="Scam Radar showing rahul.k@ybl reported many times" />
+  </div>
+  <span class="num rel">09</span>
+</section>
+
+<!-- 10 · Users -->
+<section class="slide">
+  <p class="eyebrow">Who it is for, and how many</p>
+  <h2 style="margin-top:22px;max-width:1500px">Built for the people the form leaves behind.</h2>
+  <div class="grid3" style="margin-top:64px">
+    <div class="card" style="padding:48px;border-top:8px solid var(--saffron)">
+      <div style="font-size:84px;font-weight:900;letter-spacing:-.04em">19 lakh</div>
+      <h3 style="margin-top:8px">people a year who file today</h3>
+      <p style="margin-top:14px;font-size:25px">Financial fraud complainants on the national portal in 2024, the people who made it through the current process.</p>
+    </div>
+    <div class="card" style="padding:48px;border-top:8px solid var(--violet)">
+      <div style="font-size:84px;font-weight:900;letter-spacing:-.04em">+ more</div>
+      <h3 style="margin-top:8px">victims who give up</h3>
+      <p style="margin-top:14px;font-size:25px">Elderly users, first-time smartphone users, shopkeepers and gig workers who are not comfortable typing in English, plus the family members who file for them.</p>
+    </div>
+    <div class="card" style="padding:48px;border-top:8px solid var(--green)">
+      <div style="font-size:84px;font-weight:900;letter-spacing:-.04em">Every</div>
+      <h3 style="margin-top:8px">UPI payer, before paying</h3>
+      <p style="margin-top:14px;font-size:25px">Scam Radar is for anyone about to send money to a stranger. That makes reporting a habit, not a once-in-a-lifetime event.</p>
+    </div>
+  </div>
+  <p style="margin-top:52px">Illustrative persona: a 58-year-old in Patna who lost ₹18,000 to a “part-time job” on Telegram, speaking Hinglish, with a son who lives in another city.</p>
+  <span class="num">10</span>
+</section>
+
+<!-- 11 · Dependencies -->
+<section class="slide glow">
+  <p class="eyebrow rel">What it depends on</p>
+  <h2 class="rel" style="margin-top:18px;max-width:1500px;font-size:66px">Every dependency has a fallback that already works.</h2>
+  <div class="card rel" style="margin-top:36px;padding:0 24px">
+    <table>
+      <tr><th>Dependency</th><th>Used for</th><th>If it gets costly or goes down</th></tr>
+      <tr><td><b>OpenAI gpt-4o-mini-transcribe</b></td><td>Speech to text</td><td>Browser speech recognition (hi-IN, en-IN), then typing</td></tr>
+      <tr><td><b>OpenAI gpt-4o-mini-tts</b></td><td>The spoken read-back</td><td>Browser voices</td></tr>
+      <tr><td><b>OpenAI gpt-4.1-mini</b></td><td>Fact extraction, complaint drafting, receipt reading</td><td>Rule-based extractor (36 tests) and a template complaint; UTR typed or spoken</td></tr>
+      <tr><td><b>Vercel</b></td><td>Hosting the demo</td><td>Docker Compose image runs anywhere, including a state data centre</td></tr>
+      <tr><td><b style="color:var(--saffron-deep)">Planned: Sarvam AI</b></td><td>Indian-language speech in and out</td><td>The voice layer is one hook and two routes, so the provider can be swapped</td></tr>
+    </table>
+  </div>
+  <div class="rel grid3" style="margin-top:30px">
+    <div><h3>≈ ₹2 to ₹3</h3><p style="font-size:24px;margin-top:6px">Estimated model cost per two-minute report at the list prices we built on</p></div>
+    <div><h3>12-second timeouts</h3><p style="font-size:24px;margin-top:6px">On every model call, with per-visitor rate limits on the public demo</p></div>
+    <div><h3>Nothing stored on a server</h3><p style="font-size:24px;margin-top:6px">Audio is discarded after transcription; drafts stay on the citizen’s device</p></div>
+  </div>
+  <span class="num rel">11</span>
+</section>
+
+<!-- 12 · Launch plan -->
+<section class="slide">
+  <p class="eyebrow">Launch plan</p>
+  <h2 style="margin-top:18px;font-size:66px">Start with one district. Grow through the people who help.</h2>
+  <div class="grid3" style="margin-top:40px">
+    <div class="card" style="padding:44px">
+      <span class="pill" style="background:var(--saffron-soft);color:var(--saffron-deep)">Months 0 to 3</span>
+      <h3 style="margin-top:24px">First 1,000 reports</h3>
+      <ul style="margin-top:18px;padding-left:26px;display:grid;gap:12px;font-size:25px">
+        <li>Pilot with one district cyber cell and one bank helpdesk</li>
+        <li>First 10 users: people in our own circle who lost money, and the relatives who helped them</li>
+        <li>Measure time to complaint, completion and missing fields</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:44px">
+      <span class="pill" style="background:var(--violet-soft);color:var(--violet)">Months 3 to 9</span>
+      <h3 style="margin-top:24px">Super-spreaders</h3>
+      <ul style="margin-top:18px;padding-left:26px;display:grid;gap:12px;font-size:25px">
+        <li>“Before you pay, ask” share cards for family and RWA WhatsApp groups</li>
+        <li>College NSS volunteers and bank branch staff as helpers</li>
+        <li>A link sent after a 1930 call to finish the complaint by voice</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:44px">
+      <span class="pill" style="background:var(--green-soft);color:var(--green)">Months 9 to 18</span>
+      <h3 style="margin-top:24px">Official rails</h3>
+      <ul style="margin-top:18px;padding-left:26px;display:grid;gap:12px;font-size:25px">
+        <li>Handoff to the national portal and bank hold systems with I4C and state police</li>
+        <li>Voice intake inside bank and UPI apps</li>
+        <li>More Indian languages, and a phone-call line for feature phones</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row" style="margin-top:34px;gap:20px;font-size:26px">
+    <span class="chip" style="background:var(--paper2)">Complaint in under 3 min</span>
+    <span class="chip" style="background:var(--paper2)">80%+ finish once started</span>
+    <span class="chip" style="background:var(--paper2)">90%+ with UTR and UPI ID</span>
+    <span class="chip" style="background:var(--paper2)">Half of reports by voice in an Indian language</span>
+  </div>
+  <span class="num">12</span>
+</section>
+
+<!-- 13 · Model & risk -->
+<section class="slide glow">
+  <div class="rel grid2" style="gap:56px">
+    <div>
+      <p class="eyebrow">Sustainability</p>
+      <h2 style="margin-top:22px">Free for citizens. Paid by those who save money when fraud is caught early.</h2>
+      <ul style="margin-top:40px;list-style:none;display:grid;gap:22px">
+        <li><b style="color:var(--ink)">Banks and payment apps:</b> voice intake SDK and Scam Radar risk checks before a payment</li>
+        <li><b style="color:var(--ink)">State cyber cells:</b> structured, complete complaints that need fewer follow-up calls</li>
+        <li><b style="color:var(--ink)">CSR and digital-safety programmes:</b> funding language and outreach</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:52px;align-self:start;margin-top:30px">
+      <p class="eyebrow" style="color:var(--red)">The main risk, stated plainly</p>
+      <h3 style="margin-top:18px">Mishearing an amount or a UPI ID could point a bank at the wrong account.</h3>
+      <p style="margin-top:18px;font-size:25px">So no fact is saved until the citizen confirms it, large amounts are read twice, and UPI IDs are spelled back letter by letter.</p>
+      <h3 style="margin-top:34px">A prototype cannot freeze money by itself.</h3>
+      <p style="margin-top:18px;font-size:25px">Holding funds needs an official handoff to the national portal or a bank’s fraud desk. The pilot depends on a government or bank partner.</p>
+    </div>
+  </div>
+  <span class="num rel">13</span>
+</section>
+
+<!-- 14 · Built -->
+<section class="slide">
+  <p class="eyebrow">Built in this hackathon</p>
+  <h2 style="margin-top:22px">A working, tested prototype that runs anywhere.</h2>
+  <div class="grid4" style="margin-top:60px">
+    <div class="card" style="padding:40px"><div style="font-size:72px;font-weight:900">36</div><p style="font-size:24px">unit tests for numbers, extraction, intents, secret redaction, legal table and radar</p></div>
+    <div class="card" style="padding:40px"><div style="font-size:72px;font-weight:900">1</div><p style="font-size:24px">command: <span class="mono">docker compose up</span>, with no keys needed to start</p></div>
+    <div class="card" style="padding:40px"><div style="font-size:72px;font-weight:900">2</div><p style="font-size:24px">full interface languages, English and Hindi, plus Hinglish input</p></div>
+    <div class="card" style="padding:40px"><div style="font-size:72px;font-weight:900">0</div><p style="font-size:24px">citizen data stored on the server; OTPs and Aadhaar numbers redacted</p></div>
+  </div>
+  <div class="grid3" style="margin-top:48px">
+    <div><h3>Stack</h3><p style="margin-top:10px;font-size:25px">Next.js 16, React 19, TypeScript, Tailwind 4, OpenAI API, Zod. Motion is hand-written SVG and CSS.</p></div>
+    <div><h3>Works in the prototype</h3><p style="margin-top:10px;font-size:25px">Voice intake, read-back, correction, extraction, proof check, drafting, Playbook, Scam Radar checks.</p></div>
+    <div><h3>Simulated, and labelled</h3><p style="margin-top:10px;font-size:25px">Registration, bank hold, tracing, officer assignment, DigiLocker, and the existing radar data.</p></div>
+  </div>
+  <span class="num">14</span>
+</section>
+
+<!-- 15 · Close -->
+<section class="slide dark">
+  <svg viewBox="0 0 1920 1080" style="position:absolute;inset:0" aria-hidden="true">
+    <defs><radialGradient id="g1"><stop offset="0" stop-color="#f7821b" stop-opacity=".45"/><stop offset="1" stop-color="#f7821b" stop-opacity="0"/></radialGradient><radialGradient id="g2"><stop offset="0" stop-color="#22c55e" stop-opacity=".3"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="1500" cy="300" r="600" fill="url(#g1)"/><circle cx="300" cy="950" r="520" fill="url(#g2)"/>
+    <g transform="translate(120 760)">
+      <rect x="0" y="40" width="14" height="60" rx="7" fill="#ff9a3d"/><rect x="28" y="10" width="14" height="120" rx="7" fill="#ff9a3d"/><rect x="56" y="30" width="14" height="80" rx="7" fill="#f7821b"/><rect x="84" y="0" width="14" height="140" rx="7" fill="#f7821b"/><rect x="112" y="45" width="14" height="50" rx="7" fill="#ea6c06"/>
+    </g>
+  </svg>
+  <p class="eyebrow rel">Bol Ke Report</p>
+  <h1 class="rel" style="margin-top:40px;color:#fff;font-size:150px">Ek vaakya<br><span class="grad">kaafi hai.</span></h1>
+  <p class="rel lead" style="margin-top:36px;color:rgba(255,255,255,.75)">One sentence is enough to start a complaint.</p>
+  <div class="rel" style="position:absolute;right:120px;bottom:120px;text-align:right;display:grid;gap:14px;font-size:28px;color:rgba(255,255,255,.8)">
+    <span class="mono">bol-ke-report.vercel.app</span>
+    <span class="mono">github.com/amanmaqsood/bol-ke-report</span>
+    <span>Real fraud? Call <b style="color:#ff8080">1930</b> or visit cybercrime.gov.in</span>
+  </div>
+</section>
+
+</body>
+</html>
