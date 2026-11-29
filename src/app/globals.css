@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* Bol Ke Report design tokens
+   Ink navy and warm paper, brass for structure, saffron for the voice,
+   red only for the 1930 emergency lane, green only for money held. */
+@theme {
+  --color-ink: #0e1a33;
+  --color-ink-2: #172a50;
+  --color-ink-3: #24396a;
+  --color-paper: #f5f2ea;
+  --color-paper-2: #ece6d8;
+  --color-card: #fffdf8;
+  --color-line: #ddd5c3;
+  --color-text: #131a2c;
+  --color-muted: #5a6074;
+  --color-saffron: #f2994a;
+  --color-saffron-deep: #a8520c;
+  --color-brass: #b8913a;
+  --color-sos: #c62828;
+  --color-held: #1f7a4d;
+  --color-held-soft: #e3f1e8;
+
+  --font-sans: var(--font-anek), "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: var(--font-jb), ui-monospace, monospace;
+
+  --radius-card: 18px;
+  --shadow-card: 0 1px 0 rgb(14 26 51 / 0.04), 0 12px 32px -18px rgb(14 26 51 / 0.28);
+  --shadow-lift: 0 2px 0 rgb(14 26 51 / 0.05), 0 22px 48px -24px rgb(14 26 51 / 0.45);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-text);
+  -webkit-text-size-adjust: 100%;
+}
+html[data-simple="1"] {
+  font-size: 118%;
+}
+html[data-simple="1"] .secondary {
+  display: none !important;
+}
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01";
+  line-height: 1.5;
+}
+
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-saffron);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.display {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  font-stretch: 85%;
+}
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+html[lang="hi"] .eyebrow,
+html[lang="hi"] .display {
+  letter-spacing: 0;
+  font-stretch: 100%;
+}
+html[lang="hi"] .display {
+  line-height: 1.18;
+}
+.paper-grain {
+  background-image: radial-gradient(rgb(14 26 51 / 0.035) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* The voice orb grows with the speaker's loudness (--level from 0 to 1). */
+.orb {
+  --level: 0;
+  transform: scale(calc(1 + var(--level) * 0.18));
+  transition: transform 90ms linear;
+}
+.orb-ring {
+  animation: ring 2.4s ease-out infinite;
+}
+@keyframes ring {
+  from { transform: scale(1); opacity: 0.55; }
+  to { transform: scale(1.75); opacity: 0; }
+}
+.speaking-bar {
+  animation: bar 1s ease-in-out infinite;
+  transform-origin: bottom;
+}
+@keyframes bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.rise {
+  animation: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+  .orb { transform: none; }
+}
