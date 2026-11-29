@@ -75,3 +75,16 @@ export const OTHER_KINDS: { type: ScamType; label: { en: string; hi: string } }[
   { type: "fake_profile", label: { en: "Fake profile of me", hi: "मेरी नकली प्रोफ़ाइल" } },
   { type: "sextortion", label: { en: "Blackmail", hi: "ब्लैकमेल" } },
 ];
+
+/** 3D art for each scam type (object-only renders in public/art3d). */
+export const SCAM_ART: Partial<Record<ScamType, string>> = {
+  job: "/art3d/scam-job.png",
+  upi_collect: "/art3d/scam-upi.png",
+  digital_arrest: "/art3d/scam-arrest.png",
+  kyc: "/art3d/scam-kyc.png",
+  customer_care: "/art3d/scam-care.png",
+  investment: "/art3d/scam-invest.png",
+  sextortion: "/art3d/scam-blackmail.png",
+  loan_app: "/art3d/scam-loan.png",
+  hacking: "/art3d/scam-hack.png",
+};

@@ -145,6 +145,108 @@ html[lang="hi"] .display {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
 }
+
+/* ---------- Motion library ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(280px circle at var(--mx, -999px) var(--my, -999px), rgb(247 130 27 / 0.10), transparent 60%);
+  opacity: 0;
+  transition: opacity 250ms;
+  z-index: -1;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+.ribbon { animation: drift 26s linear infinite; }
+.ribbon-mid { animation-duration: 18s; animation-direction: reverse; }
+.ribbon-fast { animation-duration: 12s; }
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-1440px); }
+}
+
+.radar-sweep {
+  background: conic-gradient(from 0deg, rgb(34 197 94 / 0.38), rgb(34 197 94 / 0) 70deg, transparent 360deg);
+  animation: sweep 4s linear infinite;
+  mask: radial-gradient(circle, #000 69%, transparent 70%);
+}
+@keyframes sweep {
+  to { transform: rotate(360deg); }
+}
+.blip { animation: blip 4s ease-out infinite; }
+.blip-ring { animation: blipring 4s ease-out infinite; opacity: 0; }
+@keyframes blip {
+  0% { opacity: 1; }
+  60% { opacity: 0.35; }
+  100% { opacity: 1; }
+}
+@keyframes blipring {
+  0% { opacity: 0.45; transform: scale(0.4); }
+  35% { opacity: 0; transform: scale(1.6); }
+  100% { opacity: 0; }
+}
+
+.ticker { animation: ticker 40s linear infinite; }
+.ticker-mask:hover .ticker { animation-play-state: paused; }
+.ticker-mask {
+  mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+.stamp { animation: stamp 700ms cubic-bezier(0.3, 1.4, 0.5, 1) 600ms both; }
+@keyframes stamp {
+  0% { opacity: 0; transform: scale(2.2) rotate(-24deg); }
+  70% { opacity: 1; transform: scale(0.94) rotate(-11deg); }
+  100% { opacity: 0.92; transform: scale(1) rotate(-12deg); }
+}
+
+.aura {
+  background: conic-gradient(from 0deg, #ff9a3d, #22c55e, #7c5cf0, #ff9a3d);
+  filter: blur(28px);
+  animation: sweep 6s linear infinite;
+  opacity: 0.45;
+}
+
+.path-pulse { animation: dash 2.6s linear infinite; }
+@keyframes dash {
+  to { stroke-dashoffset: -120; }
+}
+
+.shine {
+  background-image: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: shine 3.5s ease-in-out infinite;
+}
+@keyframes shine {
+  0% { background-position: 150% 0; }
+  60%, 100% { background-position: -50% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  .ribbon, .radar-sweep, .ticker, .aura, .path-pulse, .shine { animation: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 1ms !important;

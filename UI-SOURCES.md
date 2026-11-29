@@ -16,8 +16,11 @@
 ## 3D icons
 - Source: generated for this project with OpenAI image generation through Codex CLI, 2026-11-29
 - Prompt rule: one object each, no people, hands or animals, no text or emblems
-- Files: `public/art3d/mic.png`, `shield.png`, `receipt.png`, `radar.png`, `document.png`, `phone.png`, `book.png`
+- Files: `public/art3d/` (mic, shield, receipt, radar, document, phone, book, seal, coins, and one icon per scam type: `scam-*.png`)
 - Changes: resized to 512 px
 
 ## Sample receipt
 - `public/sample-receipt.svg`: drawn for this project. A generic UPI layout, labelled as a sample, with no bank or app branding.
+
+## Motion graphics
+- Voice ribbons, radar sweep, journey path, stamp and live waveform are hand-written SVG and CSS in `src/components/motion.tsx` and `src/components/journey.tsx`. No third-party animation library.

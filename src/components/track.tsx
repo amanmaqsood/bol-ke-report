@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Circle, Loader2, Phone, Volume2 } from "lucide-react";
 import { useApp } from "./app-provider";
 import { Button, Card, Pill, cn } from "./ui";
+import { CountUp, Stamp } from "./motion";
 import { useVoice } from "@/hooks/use-voice";
 import { store } from "@/lib/store";
 import { SPOKEN } from "@/lib/i18n";
@@ -100,14 +101,15 @@ export function Track() {
   const held = amount !== undefined && report.consents.freeze && secs >= 4 ? Math.round((amount * heldShare) / 100) * 100 : 0;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="relative mx-auto max-w-5xl overflow-x-clip px-4 py-10">
+      <Stamp label={lang === "hi" ? "दर्ज" : "REGISTERED"} className="absolute right-2 top-3 size-24 sm:right-10 sm:top-2 sm:size-44" />
+      <div className="flex flex-wrap items-end justify-between gap-4 pr-24 sm:pr-48">
         <div>
           <p className="eyebrow text-saffron-deep">{t("track.ref")}</p>
           <h1 className="mt-1 font-mono text-[clamp(1.6rem,4vw,2.6rem)] font-semibold tracking-tight">{report.ref}</h1>
           <p className="mt-1 text-muted">{SCAM_LABEL[report.facts.scamType ?? "other"][lang]} · {new Date(report.submittedAt).toLocaleString(lang === "hi" ? "hi-IN" : "en-IN")}</p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex w-full flex-wrap gap-2">
           <Button variant="ghost" onClick={speakRef}><Volume2 className="size-4" /> {t("track.speak")}</Button>
           <a href="tel:1930" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-sos px-5 font-semibold text-white"><Phone className="size-4" /> 1930</a>
         </div>
@@ -119,7 +121,7 @@ export function Track() {
             <Card className="overflow-hidden ring-0">
               <div className="bg-gradient-to-br from-[#16a34a] to-[#0f7a37] p-7 text-white">
                 <p className="eyebrow text-white/75">{t("track.held")}</p>
-                <p className="display mt-2 text-6xl">{secs >= 4 ? formatINR(held) : <Loader2 className="size-10 animate-spin" />}</p>
+                <p className="display mt-2 text-6xl">{secs >= 4 ? <CountUp to={held} prefix="₹" duration={1600} /> : <Loader2 className="size-10 animate-spin" />}</p>
                 <p className="mt-2 text-white/85">{t("track.of", { sent: formatINR(amount) })}</p>
                 <div className="mt-5 h-2.5 overflow-hidden rounded-full bg-white/20">
                   <div className="h-full rounded-full bg-white transition-all duration-1000" style={{ width: `${secs >= 4 ? heldShare * 100 : 4}%` }} />

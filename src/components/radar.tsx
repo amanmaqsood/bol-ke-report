@@ -1,10 +1,10 @@
 "use client";
-import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { AlertOctagon, CircleHelp, Mic, ShieldAlert, Square } from "lucide-react";
 import { useApp } from "./app-provider";
 import { Button, Card, Pill, cn } from "./ui";
+import { RadarSweep, VoiceRibbons } from "./motion";
 import { useVoice } from "@/hooks/use-voice";
 import { checkHandle, topClusters, type RadarReport, type RadarResult } from "@/lib/radar";
 import { findHandle } from "@/lib/extract";
@@ -65,7 +65,8 @@ export function Radar() {
   return (
     <>
       <section className="glow relative overflow-hidden">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-12 sm:py-16 lg:grid-cols-[1.4fr_1fr]">
+        <VoiceRibbons className="opacity-50" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 py-12 sm:py-16 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <Pill className="bg-held-soft px-3 py-1 text-sm text-held"><ShieldAlert className="size-4" /> {t("radar.title")}</Pill>
             <h1 className="display mt-5 max-w-2xl text-[clamp(2.6rem,6vw,4.6rem)]">{t("home.check.title")}</h1>
@@ -98,7 +99,7 @@ export function Radar() {
             </form>
             {voice.interim && <p className="mt-3 text-muted">{voice.interim}</p>}
           </div>
-          <Image src="/art3d/radar.png" alt="" width={360} height={360} priority className="float mx-auto hidden size-80 object-contain mix-blend-multiply lg:block" />
+          <RadarSweep className="mx-auto hidden w-full max-w-[360px] lg:block" />
         </div>
       </section>
 

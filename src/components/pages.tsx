@@ -7,7 +7,8 @@ import { useApp } from "./app-provider";
 import { ButtonLink, Card, Pill } from "./ui";
 import { store } from "@/lib/store";
 import { PLAYBOOK } from "@/lib/playbook";
-import { SCAM_LABEL } from "@/lib/scams";
+import { SCAM_ART, SCAM_LABEL } from "@/lib/scams";
+import { Reveal, Spotlight } from "./motion";
 import { formatINR } from "@/lib/numbers";
 import type { Draft, Report } from "@/lib/types";
 
@@ -77,9 +78,14 @@ export function Playbook() {
     <>
       <PageHead title={t("playbook.title")} sub={t("playbook.sub")} art="/art3d/book.png" />
       <div className="mx-auto grid max-w-6xl gap-5 px-4 py-10 md:grid-cols-2">
-        {PLAYBOOK.map((p) => (
-          <Card key={p.type} id={p.type} className="flex flex-col p-6">
-            <h2 className="text-2xl font-bold">{SCAM_LABEL[p.type][lang]}</h2>
+        {PLAYBOOK.map((p, i) => (
+          <Reveal key={p.type} delay={(i % 2) * 120}>
+          <Spotlight className="h-full rounded-[var(--radius-card)]">
+          <Card id={p.type} className="flex h-full flex-col p-6">
+            <div className="flex items-start justify-between gap-4">
+              <h2 className="pt-2 text-2xl font-bold">{SCAM_LABEL[p.type][lang]}</h2>
+              {SCAM_ART[p.type] && <Image src={SCAM_ART[p.type]!} alt="" width={96} height={96} className="float -mr-2 -mt-3 size-24 shrink-0 object-contain mix-blend-multiply" style={{ animationDelay: `${i * -0.7}s` }} />}
+            </div>
             <p className="mt-3 rounded-2xl bg-saffron-soft px-4 py-3 font-semibold text-ink ring-1 ring-[#fcd9b6]">{p.truth[lang]}</p>
             <p className="eyebrow mt-5 text-muted">{t("playbook.how")}</p>
             <p className="mt-1">{p.how[lang]}</p>
@@ -96,6 +102,8 @@ export function Playbook() {
               ))}
             </ol>
           </Card>
+          </Spotlight>
+          </Reveal>
         ))}
       </div>
     </>

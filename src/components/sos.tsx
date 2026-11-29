@@ -13,7 +13,7 @@ export function SosLane({ compact = false }: { compact?: boolean }) {
         </span>
         <p className="text-sm font-semibold text-[#991b1b]">{t("sos.title")}</p>
         {!compact && <p className="secondary text-sm text-[#991b1b]/80">{t("sos.sub")}</p>}
-        <a href="tel:1930" className="ml-auto inline-flex min-h-9 items-center gap-2 rounded-full bg-sos px-4 text-sm font-bold text-white">
+        <a href="tel:1930" className={`ml-auto min-h-9 ${compact ? "hidden" : "inline-flex"} items-center gap-2 rounded-full bg-sos px-4 text-sm font-bold text-white`}>
           <Phone className="size-4" /> {t("sos.call")}
         </a>
       </div>

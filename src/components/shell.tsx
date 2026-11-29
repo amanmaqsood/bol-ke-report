@@ -90,7 +90,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             </a>
           </div>
         </div>
-        <nav className="flex gap-1 overflow-x-auto px-4 pb-2.5 lg:hidden" aria-label="Main mobile">
+        <nav className="flex gap-1 overflow-x-auto px-4 pb-2.5 [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden" aria-label="Main mobile">
           {NAV.map(([href, key]) => (
             <Link
               key={href}

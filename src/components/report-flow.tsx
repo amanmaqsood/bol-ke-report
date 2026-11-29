@@ -9,6 +9,7 @@ import {
 import { useApp } from "./app-provider";
 import { SosLane } from "./sos";
 import { SpeakingBars, VoiceOrb } from "./voice-orb";
+import { LiveWave, VoiceRibbons } from "./motion";
 import { Button, Card, IconTile, Pill, cn } from "./ui";
 import { useVoice, type VoiceError } from "@/hooks/use-voice";
 import { SPOKEN } from "@/lib/i18n";
@@ -328,10 +329,12 @@ export function ReportFlow() {
         {step === "story" && (
           <section className="rise mt-6">
             <Card className="overflow-hidden">
-              <div className="glow px-6 pb-10 pt-10 text-center sm:px-10">
-                <h1 className="display text-[clamp(2rem,5vw,3.2rem)]">{t(draft.category === "other" ? "story.title.other" : "story.title")}</h1>
-                <p className="mx-auto mt-3 max-w-xl text-muted">{t("story.sub")}</p>
-                <div className="mt-10 grid place-items-center">
+              <div className="glow relative overflow-hidden px-6 pb-10 pt-10 text-center sm:px-10">
+                <VoiceRibbons className="opacity-60" />
+                <h1 className="display relative text-[clamp(2rem,5vw,3.2rem)]">{t(draft.category === "other" ? "story.title.other" : "story.title")}</h1>
+                <p className="relative mx-auto mt-3 max-w-xl text-muted">{t("story.sub")}</p>
+                <div className="relative mt-10 grid place-items-center">
+                  <span className={cn("aura absolute size-44 rounded-full transition-opacity duration-500", voice.state === "listening" ? "opacity-70" : "opacity-25")} aria-hidden="true" />
                   <VoiceOrb
                     state={busy ? "processing" : voice.state}
                     level={voice.level}
@@ -340,7 +343,8 @@ export function ReportFlow() {
                     onPress={pressStoryOrb}
                     label={voice.state === "listening" ? t("story.listening") : t("story.tap")}
                   />
-                  <p className="mt-5 text-lg font-semibold" aria-live="polite">
+                  <LiveWave level={voice.level} active={voice.state === "listening"} className="mt-6" />
+                  <p className="mt-2 text-lg font-semibold" aria-live="polite">
                     {busy || voice.state === "processing" ? t("story.working") : voice.state === "listening" ? t("story.listening") : voice.state === "speaking" ? <SpeakingBars active /> : t("story.tap")}
                   </p>
                 </div>
