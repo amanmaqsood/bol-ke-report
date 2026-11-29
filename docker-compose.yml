@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    image: bol-ke-report
+    ports:
+      - "3000:3000"
+    # Optional. The app starts and works without it (built-in voice and rules).
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
