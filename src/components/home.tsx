@@ -3,170 +3,213 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowRight, Mic, ShieldAlert, UsersRound } from "lucide-react";
+import { ArrowRight, Briefcase, Mic, Phone, QrCode, Search, ShieldAlert, Siren } from "lucide-react";
 import { useApp } from "./app-provider";
-import { SosLane } from "./sos";
-import { ButtonLink, Card, Pill } from "./ui";
+import { LivingDemo } from "./living-demo";
+import { ButtonLink, Card, cn } from "./ui";
 import { QUICK_STARTS } from "@/lib/scams";
 import { PLAYBOOK } from "@/lib/playbook";
 import { reportsThisWeek } from "@/lib/radar";
 
+const CHIP_STYLE = [
+  { icon: Briefcase, cls: "bg-saffron-soft text-saffron-deep" },
+  { icon: QrCode, cls: "bg-violet-soft text-violet" },
+  { icon: Siren, cls: "bg-held-soft text-held" },
+  { icon: ShieldAlert, cls: "bg-sky-soft text-sky" },
+];
+
+const SPEECH = [
+  { said: "atharah hazaar", got: "₹18,000" },
+  { said: "dedh lakh", got: "₹1,50,000" },
+  { said: "अठारह हज़ार", got: "₹18,000" },
+  { said: "rahul dot k at the rate ybl", got: "rahul.k@ybl" },
+  { said: "kal shaam 6 baje", got: "Yesterday, 18:00" },
+  { said: "OTP 482913", got: "OTP [hidden]" },
+];
+
 export function Home() {
-  const { t, pick } = useApp();
+  const { t, pick, lang } = useApp();
   const router = useRouter();
   const [q, setQ] = useState("");
   const week = reportsThisWeek();
 
+  const features = [
+    { img: "/art3d/mic.png", title: t("home.how.1"), body: t("home.how.1d") },
+    { img: "/art3d/document.png", title: t("home.how.2"), body: t("home.how.2d") },
+    { img: "/art3d/shield.png", title: t("home.how.3"), body: t("home.how.3d") },
+  ];
+
   return (
     <>
-      <SosLane />
-
-      <section className="relative overflow-hidden bg-ink text-paper">
-        <Image
-          src="/art/hero.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[70%_center] opacity-90"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/10" />
-        <div className="relative mx-auto grid max-w-6xl gap-10 px-4 pb-16 pt-14 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:pb-24">
+      <section className="glow relative overflow-hidden">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-12 lg:grid-cols-[1fr_1.15fr] lg:pb-24 lg:pt-20">
           <div className="rise">
-            <p className="eyebrow text-saffron">{t("home.kicker")}</p>
-            <h1 className="display mt-4 text-[clamp(2.7rem,7vw,5.2rem)]">
+            <p className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-sm font-medium text-muted ring-1 ring-line">
+              <span className="size-2 rounded-full bg-mint" /> {t("home.kicker")}
+            </p>
+            <h1 className="display mt-6 text-[clamp(3rem,6.6vw,5.6rem)]">
               {t("home.title")}
-              <span className="block text-paper/70">{t("home.title2")}</span>
+              <span className="block bg-gradient-to-r from-saffron-deep via-saffron to-[#e0a100] bg-clip-text text-transparent">{t("home.title2")}</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-paper/80">{t("home.sub")}</p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-5">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{t("home.sub")}</p>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
                 href="/report?category=money&listen=1"
-                className="group flex items-center gap-4 rounded-full bg-saffron py-2.5 pl-2.5 pr-7 text-ink shadow-[0_18px_40px_-16px_rgb(242_153_74/0.95)] transition-colors hover:bg-[#f6a865]"
+                className="cta-gradient group inline-flex min-h-16 items-center gap-3 rounded-full pl-3 pr-8 text-xl font-bold text-white shadow-[var(--shadow-cta)] transition hover:brightness-105"
               >
-                <span className="grid size-14 place-items-center rounded-full bg-ink text-saffron transition-transform group-hover:scale-105">
-                  <Mic className="size-7" />
+                <span className="grid size-11 place-items-center rounded-full bg-white/20 transition-transform group-hover:scale-110">
+                  <Mic className="size-6" />
                 </span>
-                <span className="leading-tight">
-                  <span className="block text-xl font-bold">{t("home.speak")}</span>
-                  <span className="block text-sm font-medium text-ink/70">{t("home.speak.sub")}</span>
-                </span>
+                {t("home.speak")}
               </Link>
-              <Link href="/report?category=other" className="group text-left">
-                <span className="flex items-center gap-1.5 font-semibold text-paper underline-offset-4 group-hover:underline">
-                  {t("home.other")} <ArrowRight className="size-4" />
-                </span>
-                <span className="text-sm text-paper/60">{t("home.other.sub")}</span>
+              <Link href="/report?category=other" className="group inline-flex min-h-12 items-center gap-1.5 rounded-full px-4 font-semibold text-ink ring-1 ring-line bg-card hover:bg-paper-2">
+                {t("home.other")} <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {["Hindi", "English", "Hinglish", "हिंदी"].map((l) => (
+                <span key={l} className="rounded-full bg-card px-4 py-1.5 text-sm font-medium ring-1 ring-line">{l}</span>
+              ))}
+              <span className="px-2 py-1.5 text-sm text-muted">{t("home.speak.sub")}</span>
+            </div>
+          </div>
+          <div className="rise [animation-delay:120ms]">
+            <LivingDemo />
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5">
+        <div className="grid gap-5 md:grid-cols-3">
+          {features.map((f, i) => (
+            <Card key={i} className="flex items-start gap-5 p-6">
+              <Image src={f.img} alt="" width={88} height={88} className="-my-2 size-[88px] shrink-0 object-contain mix-blend-multiply" />
+              <div>
+                <h3 className="text-xl font-bold">{f.title}</h3>
+                <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{f.body}</p>
+              </div>
+            </Card>
+          ))}
+        </div>
+
+        <div className="mt-10">
+          <p className="mb-4 text-lg font-bold">{t("home.quick")}</p>
+          <div className="flex flex-wrap gap-3">
+            {QUICK_STARTS.map((s, i) => {
+              const st = CHIP_STYLE[i % CHIP_STYLE.length];
+              const Icon = st.icon;
+              return (
+                <Link key={s.id} href={`/report?sample=${s.id}`} className={cn("inline-flex min-h-12 items-center gap-2.5 rounded-full px-5 font-semibold transition hover:-translate-y-0.5", st.cls)}>
+                  <Icon className="size-5" /> <span className="text-ink">{pick(s.label)}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+
+        <form
+          className="mt-8 grid items-center gap-4 rounded-[26px] bg-gradient-to-r from-held-soft via-[#f1fbf4] to-held-soft p-5 ring-1 ring-[#cdebd8] md:grid-cols-[auto_1fr_auto] md:p-6"
+          onSubmit={(e) => {
+            e.preventDefault();
+            router.push(`/radar?q=${encodeURIComponent(q.trim())}`);
+          }}
+        >
+          <div className="flex items-center gap-3">
+            <Search className="size-7 text-held" />
+            <div>
+              <p className="text-xl font-bold">{t("nav.radar")}: {t("home.check.title")}</p>
+              <p className="text-sm text-muted"><span className="font-mono font-semibold text-held">{week}</span> {t("home.week")} · {t("home.sample")}</p>
+            </div>
+          </div>
+          <label htmlFor="home-check" className="sr-only">{t("radar.ph")}</label>
+          <input
+            id="home-check"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder={t("home.check.ph")}
+            className="min-h-14 w-full rounded-full bg-card px-6 font-mono text-[0.95rem] ring-1 ring-line placeholder:text-muted"
+          />
+          <button className="min-h-14 rounded-full bg-held px-8 text-lg font-bold text-white hover:bg-[#126b33]">{t("home.check.go")}</button>
+        </form>
+      </section>
+
+      <section className="mx-auto mt-20 max-w-7xl px-5">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div>
+            <p className="eyebrow text-saffron-deep">{lang === "hi" ? "भारत जैसे बोलता है" : "Built for how India speaks"}</p>
+            <h2 className="display mt-3 text-[clamp(2.2rem,4vw,3.4rem)]">
+              {lang === "hi" ? "हिंग्लिश में बोलिए। हम समझ लेंगे।" : "Say it in Hinglish. It still understands."}
+            </h2>
+            <p className="mt-4 max-w-lg text-lg text-muted">
+              {lang === "hi"
+                ? "रकम, तारीख़ और UPI ID जैसे लोग बोलते हैं वैसे ही पढ़े जाते हैं। OTP या PIN बोल दिया तो वह ट्रांसक्रिप्ट से हटा दिया जाता है।"
+                : "Amounts, dates and UPI IDs are read the way people actually say them. If someone says an OTP or PIN out loud, it is removed before it goes anywhere."}
+            </p>
+          </div>
+          <Card className="divide-y divide-line overflow-hidden p-0">
+            {SPEECH.map((s) => (
+              <div key={s.said} className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-6 py-4">
+                <span className="rounded-2xl rounded-tl-md bg-violet-soft px-4 py-2 font-medium">“{s.said}”</span>
+                <ArrowRight className="size-5 text-muted" />
+                <span className={cn("justify-self-start rounded-xl px-3 py-1.5 font-mono font-semibold", s.got.includes("hidden") ? "bg-sos-soft text-sos" : "bg-held-soft text-held")}>{s.got}</span>
+              </div>
+            ))}
+          </Card>
+        </div>
+      </section>
+
+      <section className="mx-auto mt-20 grid max-w-7xl gap-5 px-5 lg:grid-cols-3">
+        <Card className="relative overflow-hidden p-8 lg:col-span-1">
+          <p className="eyebrow text-muted">{lang === "hi" ? "2024 में" : "In 2024"}</p>
+          <p className="display mt-3 text-6xl text-saffron-deep">19 {lang === "hi" ? "लाख" : "lakh"}</p>
+          <p className="mt-2 text-muted">{lang === "hi" ? "वित्तीय धोखाधड़ी की शिकायतें राष्ट्रीय साइबर अपराध पोर्टल पर" : "financial fraud complaints on the national cyber crime portal"}</p>
+          <p className="display mt-6 text-5xl">₹22,845 {lang === "hi" ? "करोड़" : "crore"}</p>
+          <p className="mt-2 text-muted">{lang === "hi" ? "का नुकसान बताया गया" : "reported lost"}</p>
+          <p className="mt-6 text-xs text-muted">{lang === "hi" ? "स्रोत: गृह मंत्रालय, लोकसभा उत्तर, 22 जुलाई 2025" : "Source: Ministry of Home Affairs, Lok Sabha reply, 22 July 2025"}</p>
+        </Card>
+
+        <Card className="flex flex-col p-8">
+          <Image src="/art3d/phone.png" alt="" width={96} height={96} className="size-24 object-contain mix-blend-multiply" />
+          <h2 className="mt-4 text-2xl font-bold">{t("home.family")}</h2>
+          <p className="mt-2 flex-1 text-muted">{t("home.family.sub")}</p>
+          <ButtonLink href="/report?category=money&behalf=1" variant="ink" className="mt-6 self-start">
+            {t("home.family.go")} <ArrowRight className="size-4" />
+          </ButtonLink>
+        </Card>
+
+        <Card className="flex flex-col p-8">
+          <Image src="/art3d/book.png" alt="" width={96} height={96} className="size-24 object-contain mix-blend-multiply" />
+          <h2 className="mt-4 text-2xl font-bold">{t("playbook.title")}</h2>
+          <ul className="mt-3 flex-1 space-y-2.5">
+            {PLAYBOOK.slice(2, 5).map((p) => (
+              <li key={p.type} className="flex gap-2 text-[0.95rem]"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-saffron" />{pick(p.truth)}</li>
+            ))}
+          </ul>
+          <Link href="/playbook" className="mt-6 inline-flex items-center gap-1.5 font-semibold text-saffron-deep hover:underline">
+            {t("nav.playbook")} <ArrowRight className="size-4" />
+          </Link>
+        </Card>
+      </section>
+
+      <section className="mx-auto mt-20 max-w-7xl px-5">
+        <div className="relative overflow-hidden rounded-[30px] bg-ink px-8 py-12 text-white sm:px-12">
+          <div className="absolute -right-20 -top-24 size-80 rounded-full bg-saffron/30 blur-3xl" />
+          <div className="absolute -bottom-24 left-1/3 size-72 rounded-full bg-mint/20 blur-3xl" />
+          <div className="relative flex flex-wrap items-center justify-between gap-6">
+            <div>
+              <h2 className="display text-[clamp(2rem,4vw,3rem)]">{t("sos.title")}</h2>
+              <p className="mt-3 max-w-xl text-white/70">{t("sos.sub")}</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a href="tel:1930" className="inline-flex min-h-14 items-center gap-2 rounded-full bg-sos px-7 text-lg font-bold">
+                <Phone className="size-5" /> {t("sos.call")}
+              </a>
+              <Link href="/report?category=money" className="cta-gradient inline-flex min-h-14 items-center gap-2 rounded-full px-7 text-lg font-bold">
+                <Mic className="size-5" /> {t("home.speak")}
               </Link>
             </div>
           </div>
         </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4">
-        <Card className="-mt-10 relative p-5 sm:p-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-lg font-bold">{t("home.quick")}</h2>
-            <p className="secondary text-sm text-muted">{t("home.quick.note")}</p>
-          </div>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {QUICK_STARTS.map((s) => (
-              <Link
-                key={s.id}
-                href={`/report?sample=${s.id}`}
-                className="group flex items-center justify-between gap-3 rounded-2xl bg-paper px-4 py-3.5 ring-1 ring-line transition hover:-translate-y-0.5 hover:bg-paper-2"
-              >
-                <span className="font-semibold leading-snug">{pick(s.label)}</span>
-                <ArrowRight className="size-4 shrink-0 text-saffron-deep transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            ))}
-          </div>
-        </Card>
-      </section>
-
-      <section className="mx-auto mt-16 grid max-w-6xl gap-6 px-4 lg:grid-cols-[1.1fr_1fr]">
-        <div className="relative overflow-hidden rounded-[var(--radius-card)] bg-ink p-7 text-paper sm:p-9">
-          <Image src="/art/radar.jpg" alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-right opacity-70" />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/30" />
-          <div className="relative max-w-md">
-            <Pill className="bg-white/10 text-saffron">
-              <ShieldAlert className="size-3.5" /> {t("nav.radar")}
-            </Pill>
-            <h2 className="display mt-4 text-4xl">{t("home.check.title")}</h2>
-            <p className="mt-3 text-paper/75">{t("home.check.sub")}</p>
-            <form
-              className="mt-6 flex gap-2"
-              onSubmit={(e) => {
-                e.preventDefault();
-                router.push(`/radar?q=${encodeURIComponent(q.trim())}`);
-              }}
-            >
-              <label className="sr-only" htmlFor="home-check">
-                {t("radar.ph")}
-              </label>
-              <input
-                id="home-check"
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder={t("home.check.ph")}
-                className="min-h-12 w-full rounded-full bg-paper px-5 font-mono text-[0.95rem] text-ink placeholder:text-muted"
-              />
-              <button className="min-h-12 shrink-0 rounded-full bg-saffron px-6 font-bold text-ink">{t("home.check.go")}</button>
-            </form>
-            <p className="mt-4 text-sm text-paper/60">
-              <span className="font-mono text-saffron">{week}</span> {t("home.week")} · <span className="italic">{t("home.sample")}</span>
-            </p>
-          </div>
-        </div>
-
-        <Card className="p-7 sm:p-9">
-          <h2 className="eyebrow text-saffron-deep">{t("home.how")}</h2>
-          <ol className="mt-5 space-y-6">
-            {([1, 2, 3] as const).map((n) => (
-              <li key={n} className="flex gap-4">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink font-mono text-saffron">{n}</span>
-                <div>
-                  <h3 className="text-xl font-bold">{t(`home.how.${n}`)}</h3>
-                  <p className="mt-1 text-muted">{t(`home.how.${n}d`)}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-7 border-t border-line pt-5 text-[0.95rem] text-muted">{t("home.compare")}</p>
-        </Card>
-      </section>
-
-      <section className="mx-auto mt-6 grid max-w-6xl gap-6 px-4 lg:grid-cols-[1fr_1.1fr]">
-        <Card className="flex flex-col overflow-hidden sm:flex-row">
-          <div className="relative min-h-48 sm:w-2/5">
-            <Image src="/art/files.jpg" alt="" fill sizes="(min-width:640px) 20vw, 100vw" className="object-cover" />
-          </div>
-          <div className="flex-1 p-7">
-            <UsersRound className="size-6 text-saffron-deep" />
-            <h2 className="mt-3 text-2xl font-bold">{t("home.family")}</h2>
-            <p className="mt-2 text-muted">{t("home.family.sub")}</p>
-            <ButtonLink href="/report?category=money&behalf=1" variant="ink" className="mt-5">
-              {t("home.family.go")} <ArrowRight className="size-4" />
-            </ButtonLink>
-          </div>
-        </Card>
-
-        <Card className="p-7">
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 className="text-2xl font-bold">{t("playbook.title")}</h2>
-            <Link href="/playbook" className="flex items-center gap-1 text-sm font-semibold text-saffron-deep hover:underline">
-              {t("nav.playbook")} <ArrowRight className="size-4" />
-            </Link>
-          </div>
-          <ul className="mt-4 divide-y divide-line">
-            {PLAYBOOK.slice(0, 4).map((p) => (
-              <li key={p.type} className="py-3">
-                <p className="font-semibold">{pick(p.truth)}</p>
-              </li>
-            ))}
-          </ul>
-        </Card>
       </section>
     </>
   );

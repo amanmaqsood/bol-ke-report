@@ -117,7 +117,7 @@ export function Track() {
         <div className="space-y-6">
           {amount !== undefined && report.consents.freeze && (
             <Card className="overflow-hidden ring-0">
-              <div className="bg-held p-7 text-white">
+              <div className="bg-gradient-to-br from-[#16a34a] to-[#0f7a37] p-7 text-white">
                 <p className="eyebrow text-white/75">{t("track.held")}</p>
                 <p className="display mt-2 text-6xl">{secs >= 4 ? formatINR(held) : <Loader2 className="size-10 animate-spin" />}</p>
                 <p className="mt-2 text-white/85">{t("track.of", { sent: formatINR(amount) })}</p>
@@ -165,7 +165,7 @@ export function Track() {
             </dl>
             <div className="mt-4 flex flex-wrap gap-2">
               {sectionsFor(report.facts.scamType).map((s) => (
-                <Pill key={s.code + s.law} className="bg-ink font-mono text-saffron">{sectionLabel(s)}</Pill>
+                <Pill key={s.code + s.law} className="bg-violet-soft font-mono text-violet">{sectionLabel(s)}</Pill>
               ))}
               {report.identityChecked && <Pill className="bg-held-soft text-held">DigiLocker ✓</Pill>}
               {report.onBehalf?.consent && <Pill className="bg-paper-2 text-ink">{t("review.consent.ok")}</Pill>}

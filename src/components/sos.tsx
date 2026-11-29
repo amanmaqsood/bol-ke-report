@@ -5,15 +5,15 @@ import { useApp } from "./app-provider";
 export function SosLane({ compact = false }: { compact?: boolean }) {
   const { t } = useApp();
   return (
-    <div className="bg-sos text-white">
-      <div className={`mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 ${compact ? "py-2" : "py-3"}`}>
+    <div className="border-b border-[#f6d4d4] bg-sos-soft">
+      <div className={`mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-5 ${compact ? "py-2" : "py-3"}`}>
         <span className="relative flex size-2.5">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-white/70" />
-          <span className="relative inline-flex size-2.5 rounded-full bg-white" />
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-sos/60" />
+          <span className="relative inline-flex size-2.5 rounded-full bg-sos" />
         </span>
-        <p className="font-semibold">{t("sos.title")}</p>
-        {!compact && <p className="secondary text-white/85">{t("sos.sub")}</p>}
-        <a href="tel:1930" className="ml-auto inline-flex min-h-10 items-center gap-2 rounded-full bg-white px-4 font-bold text-sos">
+        <p className="text-sm font-semibold text-[#991b1b]">{t("sos.title")}</p>
+        {!compact && <p className="secondary text-sm text-[#991b1b]/80">{t("sos.sub")}</p>}
+        <a href="tel:1930" className="ml-auto inline-flex min-h-9 items-center gap-2 rounded-full bg-sos px-4 text-sm font-bold text-white">
           <Phone className="size-4" /> {t("sos.call")}
         </a>
       </div>

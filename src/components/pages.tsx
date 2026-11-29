@@ -13,16 +13,13 @@ import type { Draft, Report } from "@/lib/types";
 
 function PageHead({ title, sub, art }: { title: string; sub?: string; art?: string }) {
   return (
-    <section className="relative overflow-hidden bg-ink text-paper">
-      {art && (
-        <>
-          <Image src={art} alt="" fill sizes="100vw" className="object-cover object-right opacity-70" />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/30" />
-        </>
-      )}
-      <div className="relative mx-auto max-w-6xl px-4 py-14">
-        <h1 className="display max-w-2xl text-[clamp(2.4rem,6vw,4rem)]">{title}</h1>
-        {sub && <p className="mt-4 max-w-2xl text-lg text-paper/75">{sub}</p>}
+    <section className="glow relative overflow-hidden">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-5 py-12 sm:py-16">
+        <div>
+          <h1 className="display max-w-2xl text-[clamp(2.6rem,6vw,4.4rem)]">{title}</h1>
+          {sub && <p className="mt-4 max-w-2xl text-lg text-muted">{sub}</p>}
+        </div>
+        {art && <Image src={art} alt="" width={240} height={240} priority className="float hidden size-56 shrink-0 object-contain mix-blend-multiply md:block" />}
       </div>
     </section>
   );
@@ -39,7 +36,7 @@ export function Reports() {
 
   return (
     <>
-      <PageHead title={t("reports.title")} sub={t("reports.sub")} art="/art/files.jpg" />
+      <PageHead title={t("reports.title")} sub={t("reports.sub")} art="/art3d/document.png" />
       <div className="mx-auto max-w-4xl space-y-4 px-4 py-10">
         {draft?.story && (
           <Card className="flex flex-wrap items-center justify-between gap-4 p-5 ring-2 ring-saffron">
@@ -78,12 +75,12 @@ export function Playbook() {
   const { t, lang } = useApp();
   return (
     <>
-      <PageHead title={t("playbook.title")} sub={t("playbook.sub")} art="/art/evidence.jpg" />
+      <PageHead title={t("playbook.title")} sub={t("playbook.sub")} art="/art3d/book.png" />
       <div className="mx-auto grid max-w-6xl gap-5 px-4 py-10 md:grid-cols-2">
         {PLAYBOOK.map((p) => (
           <Card key={p.type} id={p.type} className="flex flex-col p-6">
             <h2 className="text-2xl font-bold">{SCAM_LABEL[p.type][lang]}</h2>
-            <p className="mt-2 rounded-xl bg-ink px-4 py-3 font-semibold text-paper">{p.truth[lang]}</p>
+            <p className="mt-3 rounded-2xl bg-saffron-soft px-4 py-3 font-semibold text-ink ring-1 ring-[#fcd9b6]">{p.truth[lang]}</p>
             <p className="eyebrow mt-5 text-muted">{t("playbook.how")}</p>
             <p className="mt-1">{p.how[lang]}</p>
             <p className="eyebrow mt-5 text-muted">{t("playbook.flags")}</p>
@@ -116,7 +113,7 @@ export function Help() {
   const { t } = useApp();
   return (
     <>
-      <PageHead title={t("help.title")} art="/art/helpline.jpg" />
+      <PageHead title={t("help.title")} art="/art3d/phone.png" />
       <div className="mx-auto grid max-w-4xl gap-4 px-4 py-10">
         {HELP.map((h) => (
           <Card key={h.key} className="flex flex-wrap items-center justify-between gap-4 p-6">
@@ -129,7 +126,7 @@ export function Help() {
                 href={h.href}
                 target={h.href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                className={`inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-bold ${"sos" in h ? "bg-sos text-white" : "bg-ink text-paper"}`}
+                className={`inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-bold ${"sos" in h ? "bg-sos text-white" : "bg-ink text-white"}`}
               >
                 {"sos" in h ? <Phone className="size-4" /> : <ExternalLink className="size-4" />} {h.label}
               </a>
@@ -161,12 +158,12 @@ export function WhatsReal() {
   const { t, lang } = useApp();
   const cols = [
     ["real.works", REAL.works, "bg-held-soft text-held"],
-    ["real.sim", REAL.sim, "bg-[#fff1dd] text-saffron-deep"],
+    ["real.sim", REAL.sim, "bg-saffron-soft text-saffron-deep"],
     ["real.official", REAL.official, "bg-paper-2 text-muted"],
   ] as const;
   return (
     <>
-      <PageHead title={t("real.title")} sub={t("strip")} />
+      <PageHead title={t("real.title")} sub={t("strip")} art="/art3d/shield.png" />
       <div className="mx-auto grid max-w-6xl gap-5 px-4 py-10 md:grid-cols-3">
         {cols.map(([key, list, tone]) => (
           <Card key={key} className="p-6">

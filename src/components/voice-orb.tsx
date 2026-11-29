@@ -27,8 +27,8 @@ export function VoiceOrb({
     <div className="relative grid place-items-center">
       {listening && (
         <>
-          <span className={cn("orb-ring absolute rounded-full bg-saffron/40", big ? "size-40" : "size-24")} />
-          <span className={cn("orb-ring absolute rounded-full bg-saffron/30 [animation-delay:1.2s]", big ? "size-40" : "size-24")} />
+          <span className={cn("orb-ring absolute rounded-full bg-saffron/35", big ? "size-40" : "size-24")} />
+          <span className={cn("orb-ring absolute rounded-full bg-mint/25 [animation-delay:1.1s]", big ? "size-40" : "size-24")} />
         </>
       )}
       <button
@@ -39,17 +39,17 @@ export function VoiceOrb({
         aria-pressed={listening}
         style={{ ["--level" as string]: listening ? level : 0 }}
         className={cn(
-          "orb relative grid place-items-center rounded-full text-ink shadow-[var(--shadow-lift)] transition-colors",
+          "orb cta-gradient relative grid place-items-center rounded-full text-white shadow-[var(--shadow-cta)] transition",
           big ? "size-40" : "size-24",
-          listening ? "bg-saffron" : "bg-saffron hover:bg-[#f6a865]",
-          busy && "bg-paper-2",
+          !listening && "hover:brightness-105",
+          busy && "!bg-none bg-paper-2 text-ink",
         )}
       >
-        <span className="absolute inset-2 rounded-full ring-2 ring-ink/10" />
+        <span className="absolute inset-2 rounded-full ring-2 ring-white/25" />
         {busy ? (
           <Loader2 className={cn("animate-spin", big ? "size-12" : "size-8")} />
         ) : listening ? (
-          <Square className={cn("fill-ink", big ? "size-10" : "size-7")} />
+          <Square className={cn("fill-white", big ? "size-10" : "size-7")} />
         ) : (
           <Mic className={cn(big ? "size-14" : "size-9")} strokeWidth={2.2} />
         )}

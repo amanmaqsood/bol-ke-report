@@ -6,7 +6,7 @@ Bol Ke Report is a voice-first prototype for the *Public infrastructure and civi
 
 > Independent prototype. It is not a Government of India service and is not connected to the National Cyber Crime Reporting Portal, the 1930 helpline, any bank or the police. Report registration, bank holds and case progress are simulated. For a real fraud, call **1930** or use **cybercrime.gov.in**.
 
-![Home screen](public/art/hero.jpg)
+![Home screen](docs/home.png)
 
 ## The problem
 
@@ -120,4 +120,4 @@ The voice layer sits behind one hook and two API routes, so an Indian-language p
 ## Sources
 
 - Ministry of Home Affairs, Lok Sabha Unstarred Question 344, 22 July 2025: complaint and loss figures for 2024.
-- Images in `public/art` are object-only photographs generated for this project; see [UI-SOURCES.md](UI-SOURCES.md).
+- The 3D icons in `public/art3d` are object-only renders generated for this project; see [UI-SOURCES.md](UI-SOURCES.md).

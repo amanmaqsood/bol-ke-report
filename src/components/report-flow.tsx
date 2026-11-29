@@ -3,13 +3,13 @@ import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  AlertTriangle, ArrowLeft, ArrowRight, BadgeCheck, Check, FileImage, Fingerprint, Keyboard, Landmark,
+  AlertTriangle, ArrowLeft, ArrowRight, ArrowUpDown, BadgeCheck, Check, Clock, Coins, FileImage, Fingerprint, Keyboard, Landmark, MessageCircle, ScanLine,
   Loader2, Pencil, RotateCcw, ShieldCheck, Upload, UsersRound,
 } from "lucide-react";
 import { useApp } from "./app-provider";
 import { SosLane } from "./sos";
 import { SpeakingBars, VoiceOrb } from "./voice-orb";
-import { Button, Card, Pill, cn } from "./ui";
+import { Button, Card, IconTile, Pill, cn } from "./ui";
 import { useVoice, type VoiceError } from "@/hooks/use-voice";
 import { SPOKEN } from "@/lib/i18n";
 import { newDraft, store } from "@/lib/store";
@@ -23,6 +23,14 @@ import { formatINR, toAsciiDigits } from "@/lib/numbers";
 import type { Draft, Evidence, FactKey, Facts, Report, Step } from "@/lib/types";
 
 const STEPS: Step[] = ["story", "facts", "proof", "review"];
+
+const FACT_ICON = {
+  amount: [Coins, "saffron"],
+  app: [ArrowUpDown, "violet"],
+  platform: [MessageCircle, "sky"],
+  when: [Clock, "saffron"],
+  handle: [ScanLine, "green"],
+} as const;
 
 function todayIso() {
   const d = new Date();
@@ -320,9 +328,9 @@ export function ReportFlow() {
         {step === "story" && (
           <section className="rise mt-6">
             <Card className="overflow-hidden">
-              <div className="bg-ink px-6 pb-10 pt-8 text-center text-paper sm:px-10">
+              <div className="glow px-6 pb-10 pt-10 text-center sm:px-10">
                 <h1 className="display text-[clamp(2rem,5vw,3.2rem)]">{t(draft.category === "other" ? "story.title.other" : "story.title")}</h1>
-                <p className="mx-auto mt-3 max-w-xl text-paper/75">{t("story.sub")}</p>
+                <p className="mx-auto mt-3 max-w-xl text-muted">{t("story.sub")}</p>
                 <div className="mt-10 grid place-items-center">
                   <VoiceOrb
                     state={busy ? "processing" : voice.state}
@@ -337,9 +345,9 @@ export function ReportFlow() {
                   </p>
                 </div>
                 {voice.interim && (
-                  <p className="mx-auto mt-5 max-w-xl rounded-2xl bg-white/5 px-5 py-3 text-left text-paper/90 ring-1 ring-white/10">{voice.interim}</p>
+                  <p className="mx-auto mt-5 max-w-xl rounded-2xl rounded-tl-md bg-violet-soft px-5 py-3 text-left text-ink">{voice.interim}</p>
                 )}
-                <p className="secondary mt-8 text-xs text-paper/50">{t("story.limit")} {t("story.privacy")}</p>
+                <p className="secondary mt-8 text-xs text-muted">{t("story.limit")} {t("story.privacy")}</p>
               </div>
               <div className="space-y-4 p-6 sm:p-8">
                 {!typing ? (
@@ -445,7 +453,7 @@ function Stepper({ step, t, onBack }: { step: Step; t: ReturnType<typeof useApp>
       <ol className="grid flex-1 grid-cols-4 gap-2" aria-label="Progress">
         {keys.map((k, i) => (
           <li key={k} aria-current={i === idx ? "step" : undefined}>
-            <div className={cn("h-1.5 rounded-full", i < idx ? "bg-ink" : i === idx ? "bg-saffron" : "bg-line")} />
+            <div className={cn("h-1.5 rounded-full", i < idx ? "bg-mint" : i === idx ? "bg-saffron" : "bg-line")} />
             <p className={cn("mt-1.5 text-xs font-semibold sm:text-sm", i === idx ? "text-ink" : "text-muted")}>
               {i + 1}. {t(k)}
             </p>
@@ -502,17 +510,17 @@ function FactsStep(p: {
           <p className="mt-2 max-w-xl text-muted">{t("facts.sub")}</p>
         </div>
         {type && (
-          <Pill className="bg-ink text-paper">
+          <Pill className="bg-violet-soft px-3 py-1 text-sm text-violet">
             {t("facts.type")}: {SCAM_LABEL[type][lang]}
           </Pill>
         )}
       </div>
 
       {since && (
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl bg-ink px-5 py-4 text-paper">
-          <span className="eyebrow text-saffron">{t("facts.golden")}</span>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl bg-saffron-soft px-5 py-4 ring-1 ring-[#fcd9b6]">
+          <span className="eyebrow text-saffron-deep">{t("facts.golden")}</span>
           <span className="font-mono text-2xl font-semibold">{since}</span>
-          <span className="secondary text-sm text-paper/70">{t("facts.golden.sub")}</span>
+          <span className="secondary text-sm text-muted">{t("facts.golden.sub")}</span>
         </div>
       )}
 
@@ -553,11 +561,15 @@ function FactsStep(p: {
                 k === "handle" && "sm:col-span-2",
               )}
             >
-              <div className="flex items-center justify-between gap-2">
-                <p className="eyebrow text-muted">{FACT_LABEL[k][lang]}</p>
+              <div className="flex items-center gap-3">
+                {(() => {
+                  const [Icon, tone] = FACT_ICON[k];
+                  return <IconTile tone={tone} className="size-10 rounded-xl"><Icon className="size-5" /></IconTile>;
+                })()}
+                <p className="flex-1 text-sm font-medium text-muted">{FACT_LABEL[k][lang]}</p>
                 <div className="flex items-center gap-2">
                   {lit && <SpeakingBars active />}
-                  {ok && <Check className="size-4 text-held" aria-label="confirmed" />}
+                  {ok && <span className="grid size-6 place-items-center rounded-full bg-held text-white"><Check className="size-3.5" aria-label="confirmed" /></span>}
                 </div>
               </div>
               {p.editing === k ? (
@@ -665,7 +677,7 @@ function ProofStep({ draft, update, onNext, voice }: { draft: Draft; update: (p:
         </div>
         <Card className="p-6">
           <div className="flex flex-wrap gap-3">
-            <label className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-ink px-6 font-semibold text-paper hover:bg-ink-2">
+            <label className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-ink px-6 font-semibold text-white hover:bg-ink-2">
               <Upload className="size-5" /> {t("proof.upload")}
               <input type="file" accept="image/*" className="sr-only" onChange={(e) => e.target.files?.[0] && void takeFile(e.target.files[0], "upload")} />
             </label>
@@ -729,8 +741,8 @@ function ProofStep({ draft, update, onNext, voice }: { draft: Draft; update: (p:
               <img src={preview} alt={ev?.fileName ?? "payment screenshot"} className="max-h-96 rounded-xl shadow-[var(--shadow-card)]" />
             </div>
           ) : (
-            <div className="relative aspect-square">
-              <Image src="/art/evidence.jpg" alt="" fill sizes="(min-width:1024px) 35vw, 100vw" className="object-cover" />
+            <div className="glow grid aspect-square place-items-center">
+              <Image src="/art3d/receipt.png" alt="" width={280} height={280} className="float size-64 object-contain mix-blend-multiply" />
             </div>
           )}
           {ev?.sha256 ? (
@@ -932,7 +944,7 @@ function ReviewStep({ draft, update, voice, onSubmitted }: { draft: Draft; updat
           <ul className="mt-3 space-y-3">
             {sections.map((s) => (
               <li key={s.code + s.law} className="flex gap-3">
-                <span className="h-fit shrink-0 self-start rounded-lg bg-ink px-2 py-1 font-mono text-xs text-saffron">{sectionLabel(s)}</span>
+                <span className="h-fit shrink-0 self-start rounded-lg bg-violet-soft px-2 py-1 font-mono text-xs font-semibold text-violet">{sectionLabel(s)}</span>
                 <span className="text-sm">{s.title[lang]}</span>
               </li>
             ))}
@@ -940,16 +952,16 @@ function ReviewStep({ draft, update, voice, onSubmitted }: { draft: Draft; updat
           <p className="mt-3 text-xs text-muted">{t("review.sections.note")}</p>
         </Card>
         {play && (
-          <Card className="bg-ink p-5 text-paper ring-0">
-            <p className="eyebrow text-saffron">{t("review.next")}</p>
+          <Card className="bg-held-soft p-5 ring-[#cdebd8]">
+            <p className="eyebrow text-held">{t("review.next")}</p>
             <ol className="mt-3 space-y-3">
               {play.firstHour.map((s, i) => (
                 <li key={i} className="flex gap-3 text-[0.95rem]">
-                  <span className="font-mono text-saffron">{i + 1}</span> {s[lang]}
+                  <span className="font-mono font-semibold text-held">{i + 1}</span> {s[lang]}
                 </li>
               ))}
             </ol>
-            <p className="mt-4 border-t border-white/10 pt-3 text-sm font-semibold text-paper/85">{play.truth[lang]}</p>
+            <p className="mt-4 border-t border-[#cdebd8] pt-3 text-sm font-semibold">{play.truth[lang]}</p>
           </Card>
         )}
       </aside>

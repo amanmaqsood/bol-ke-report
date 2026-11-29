@@ -64,40 +64,41 @@ export function Radar() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-ink text-paper">
-        <Image src="/art/radar.jpg" alt="" fill priority sizes="100vw" className="object-cover object-right opacity-80" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/20" />
-        <div className="relative mx-auto max-w-6xl px-4 py-14 sm:py-20">
-          <Pill className="bg-white/10 text-saffron"><ShieldAlert className="size-3.5" /> {t("radar.title")}</Pill>
-          <h1 className="display mt-4 max-w-2xl text-[clamp(2.4rem,6vw,4.4rem)]">{t("home.check.title")}</h1>
-          <p className="mt-4 max-w-xl text-paper/75">{t("radar.sub")}</p>
-          <form
-            className="mt-8 flex max-w-2xl flex-wrap gap-2 sm:flex-nowrap"
-            onSubmit={(e) => {
-              e.preventDefault();
-              router.replace(`/radar?q=${encodeURIComponent(q.trim())}`);
-              run(q);
-            }}
-          >
-            <label htmlFor="radar-q" className="sr-only">{t("radar.ph")}</label>
-            <input
-              id="radar-q"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder={t("radar.ph")}
-              className="min-h-14 w-full rounded-full bg-paper px-6 font-mono text-lg text-ink placeholder:text-muted"
-            />
-            <button
-              type="button"
-              onClick={() => void speakIt()}
-              className={cn("grid size-14 shrink-0 place-items-center rounded-full", voice.state === "listening" ? "bg-sos text-white" : "bg-white/10 text-paper hover:bg-white/20")}
-              aria-label={t("radar.speak")}
+      <section className="glow relative overflow-hidden">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-12 sm:py-16 lg:grid-cols-[1.4fr_1fr]">
+          <div>
+            <Pill className="bg-held-soft px-3 py-1 text-sm text-held"><ShieldAlert className="size-4" /> {t("radar.title")}</Pill>
+            <h1 className="display mt-5 max-w-2xl text-[clamp(2.6rem,6vw,4.6rem)]">{t("home.check.title")}</h1>
+            <p className="mt-4 max-w-xl text-lg text-muted">{t("radar.sub")}</p>
+            <form
+              className="mt-8 flex max-w-2xl flex-wrap gap-2 sm:flex-nowrap"
+              onSubmit={(e) => {
+                e.preventDefault();
+                router.replace(`/radar?q=${encodeURIComponent(q.trim())}`);
+                run(q);
+              }}
             >
-              {voice.state === "listening" ? <Square className="size-5 fill-white" /> : <Mic className="size-6" />}
-            </button>
-            <button className="min-h-14 shrink-0 rounded-full bg-saffron px-8 text-lg font-bold text-ink">{t("radar.go")}</button>
-          </form>
-          {voice.interim && <p className="mt-3 text-paper/70">{voice.interim}</p>}
+              <label htmlFor="radar-q" className="sr-only">{t("radar.ph")}</label>
+              <input
+                id="radar-q"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder={t("radar.ph")}
+                className="min-h-14 w-full rounded-full bg-card px-6 font-mono text-lg ring-1 ring-line placeholder:text-muted"
+              />
+              <button
+                type="button"
+                onClick={() => void speakIt()}
+                className={cn("grid size-14 shrink-0 place-items-center rounded-full", voice.state === "listening" ? "bg-sos text-white" : "cta-gradient text-white shadow-[var(--shadow-cta)]")}
+                aria-label={t("radar.speak")}
+              >
+                {voice.state === "listening" ? <Square className="size-5 fill-white" /> : <Mic className="size-6" />}
+              </button>
+              <button className="min-h-14 shrink-0 rounded-full bg-held px-8 text-lg font-bold text-white hover:bg-[#126b33]">{t("radar.go")}</button>
+            </form>
+            {voice.interim && <p className="mt-3 text-muted">{voice.interim}</p>}
+          </div>
+          <Image src="/art3d/radar.png" alt="" width={360} height={360} priority className="float mx-auto hidden size-80 object-contain mix-blend-multiply lg:block" />
         </div>
       </section>
 
@@ -107,7 +108,7 @@ export function Radar() {
             <Card
               className={cn(
                 "rise overflow-hidden ring-0",
-                result.level === "high" ? "bg-sos text-white" : result.level === "watch" ? "bg-[#fff1dd]" : "bg-card ring-1 ring-line",
+                result.level === "high" ? "bg-sos text-white" : result.level === "watch" ? "bg-saffron-soft ring-1 ring-[#fcd9b6]" : "bg-card ring-1 ring-line",
               )}
               aria-live="polite"
             >
@@ -140,7 +141,7 @@ export function Radar() {
                 {result.types.length > 0 && (
                   <div className="mt-5 flex flex-wrap gap-2">
                     {result.types.map((x) => (
-                      <Pill key={x.type} className={result.level === "high" ? "bg-white/15 text-white" : "bg-ink text-paper"}>
+                      <Pill key={x.type} className={result.level === "high" ? "bg-white/15 text-white" : "bg-violet-soft text-violet"}>
                         {SCAM_LABEL[x.type][lang]} · {x.count}
                       </Pill>
                     ))}

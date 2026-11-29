@@ -9,11 +9,12 @@ export function cn(...c: (string | false | null | undefined)[]) {
 type BtnProps = React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "ink" | "ghost" | "sos" | "quiet"; size?: "md" | "lg" };
 
 const styles = {
-  primary: "bg-saffron text-ink hover:bg-[#f6a865] shadow-[0_10px_24px_-12px_rgb(242_153_74/0.9)]",
-  ink: "bg-ink text-paper hover:bg-ink-2",
-  ghost: "bg-transparent text-ink ring-1 ring-line hover:bg-paper-2",
-  sos: "bg-sos text-white hover:bg-[#b02020]",
-  quiet: "bg-paper-2 text-ink hover:bg-[#e3dccb]",
+  primary: "cta-gradient text-white shadow-[var(--shadow-cta)] hover:brightness-105",
+  ink: "bg-ink text-white hover:bg-ink-2",
+  ghost: "bg-card text-ink ring-1 ring-line hover:bg-paper-2",
+  sos: "bg-sos text-white hover:bg-[#b91c1c]",
+  quiet: "bg-paper-2 text-ink hover:bg-[#ebe7df]",
+  green: "bg-held text-white hover:bg-[#126b33]",
 };
 
 export const Button = forwardRef<HTMLButtonElement, BtnProps>(function Button({ variant = "ink", size = "md", className, ...rest }, ref) {
@@ -57,17 +58,34 @@ export function Pill({ className, ...rest }: React.HTMLAttributes<HTMLSpanElemen
 }
 
 export function Mark({ className }: { className?: string }) {
-  // A speech bubble whose tail points down like a shield, holding a voice wave.
+  // Five voice bars rising in saffron: the sound of someone speaking.
   return (
-    <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
-      <path d="M8 6h24a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4h-8l-4 6-4-6H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4Z" fill="#0e1a33" />
-      <g stroke="#f2994a" strokeWidth="2.6" strokeLinecap="round">
-        <path d="M12 16v2" />
-        <path d="M16.5 12.5v9" />
-        <path d="M21 14.5v5" />
-        <path d="M25.5 11.5v11" />
-        <path d="M30 16v2" />
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id="bkr-mark" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ff9a3d" />
+          <stop offset="1" stopColor="#ea6c06" />
+        </linearGradient>
+      </defs>
+      <g fill="url(#bkr-mark)">
+        <rect x="2" y="12" width="4" height="8" rx="2" />
+        <rect x="8.5" y="6" width="4" height="20" rx="2" />
+        <rect x="15" y="10" width="4" height="12" rx="2" />
+        <rect x="21.5" y="3" width="4" height="26" rx="2" />
+        <rect x="28" y="12.5" width="3" height="7" rx="1.5" opacity="0.7" />
       </g>
     </svg>
   );
+}
+
+const TILE = {
+  saffron: "bg-saffron-soft text-saffron-deep",
+  green: "bg-held-soft text-held",
+  violet: "bg-violet-soft text-violet",
+  sky: "bg-sky-soft text-sky",
+  red: "bg-sos-soft text-sos",
+};
+
+export function IconTile({ tone = "saffron", className, children }: { tone?: keyof typeof TILE; className?: string; children: React.ReactNode }) {
+  return <span className={cn("grid size-12 shrink-0 place-items-center rounded-2xl", TILE[tone], className)}>{children}</span>;
 }

@@ -30,5 +30,8 @@ export async function POST(req: Request) {
     if (rules.scamType && (!model.scamType || model.scamType === "other")) facts.scamType = rules.scamType;
     if (rules.app && rules.app !== "UPI") facts.app = rules.app;
   }
+  const cap = (v?: string) => (v ? v.charAt(0).toUpperCase() + v.slice(1) : v);
+  facts.platform = cap(facts.platform);
+  facts.app = cap(facts.app);
   return Response.json({ facts, source: model ? "ai" : "rules", secrets: found, text });
 }
