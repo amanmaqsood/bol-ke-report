@@ -1,3 +1,4 @@
+import { rateLimited, tooMany } from "@/lib/rate";
 import { extractWithAI } from "@/lib/ai";
 import { extractFacts, mergeFacts } from "@/lib/extract";
 import { redactSecrets } from "@/lib/sensitive";
@@ -7,6 +8,7 @@ import type { Facts } from "@/lib/types";
 // laid over it, then checked again by the rules (a handle must look like one).
 
 export async function POST(req: Request) {
+  if (rateLimited(req, "extract")) return tooMany();
   const body = (await req.json().catch(() => null)) as { text?: string; today?: string } | null;
   const raw = body?.text?.slice(0, 4000) ?? "";
   if (!raw.trim()) return Response.json({ error: "no_text" }, { status: 400 });
@@ -24,6 +26,9 @@ export async function POST(req: Request) {
     // The citizen's own digits beat the model's reading of them.
     if (rules.amount !== undefined) facts.amount = rules.amount;
     if (rules.handle) facts.handle = rules.handle;
+    // A specific pattern found by the rules beats a vague model label.
+    if (rules.scamType && (!model.scamType || model.scamType === "other")) facts.scamType = rules.scamType;
+    if (rules.app && rules.app !== "UPI") facts.app = rules.app;
   }
   return Response.json({ facts, source: model ? "ai" : "rules", secrets: found, text });
 }

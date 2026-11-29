@@ -1,6 +1,8 @@
+import { rateLimited, tooMany } from "@/lib/rate";
 import { aiEnabled, speakWithAI } from "@/lib/ai";
 
 export async function POST(req: Request) {
+  if (rateLimited(req, "speak")) return tooMany();
   if (!aiEnabled()) return Response.json({ error: "key_not_set" }, { status: 503 });
   const body = (await req.json().catch(() => null)) as { text?: string; lang?: string } | null;
   const text = body?.text?.trim();

@@ -1,8 +1,10 @@
+import { rateLimited, tooMany } from "@/lib/rate";
 import { aiEnabled, readReceiptWithAI } from "@/lib/ai";
 
 const MAX_BYTES = 6 * 1024 * 1024;
 
 export async function POST(req: Request) {
+  if (rateLimited(req, "receipt")) return tooMany();
   if (!aiEnabled()) return Response.json({ error: "key_not_set" }, { status: 503 });
   const form = await req.formData().catch(() => null);
   const file = form?.get("image");

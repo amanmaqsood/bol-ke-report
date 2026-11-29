@@ -1,3 +1,4 @@
+import { rateLimited, tooMany } from "@/lib/rate";
 import { aiEnabled, transcribe } from "@/lib/ai";
 import { redactSecrets } from "@/lib/sensitive";
 import type { Lang } from "@/lib/types";
@@ -5,6 +6,7 @@ import type { Lang } from "@/lib/types";
 const MAX_BYTES = 8 * 1024 * 1024;
 
 export async function POST(req: Request) {
+  if (rateLimited(req, "transcribe")) return tooMany();
   if (!aiEnabled()) return Response.json({ error: "key_not_set" }, { status: 503 });
   const form = await req.formData().catch(() => null);
   const file = form?.get("audio");
