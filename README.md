@@ -1,6 +1,6 @@
 # Bol Ke Report
 
-**Report online money fraud by speaking, in Hindi, English or Hinglish.**
+**Report online money fraud by speaking, in 11 Indian languages including Hinglish.**
 
 Bol Ke Report is a voice-first prototype for the *Public infrastructure and civic services* track of the India Runs on Voice hackathon (Scaler × Wispr Flow). Built during the hackathon, 29–30 November 2026.
 
@@ -34,12 +34,19 @@ Around that core flow:
 - **Scam Playbook.** A curated library of nine fraud types (job tasks, UPI collect requests, "digital arrest", fake KYC, fake customer care, investment apps, sextortion, loan apps, account takeover) with how each one works, the red flags, and what to do in the first hour. The review screen uses it to tell the citizen their next steps.
 - **Filing for a parent or friend.** "Main apni mummy ke liye bhar raha hoon" switches the report to filing on someone's behalf and records the victim's spoken consent.
 - **Safety guard.** If someone starts saying an OTP, PIN, CVV, password, card number or Aadhaar number, the app removes it from the transcript before it goes anywhere and tells them never to share it.
+- **11 speaking languages.** Hindi, English, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi and Odia. The read-back and questions are spoken in the same language (translated on the server when a key is set), and digits in every Indian script are understood.
+- **Action kit.** After submitting, the citizen gets the exact words for the 1930 call, a hold request for their bank with the UTR, a printable complaint and a WhatsApp share.
+- **Evidence chain.** Each step (story, confirmation, screenshot, draft, consent, submission) is hashed with the previous hash, so any change breaks the chain. "Verify chain" recomputes it in the browser.
+- **"Is this a scam?"** Speak or paste a suspicious message or describe a call. It names the Playbook pattern, quotes each red flag, checks any UPI ID on Scam Radar and answers aloud. Works without a key.
+- **Cluster alert.** "This UPI ID already appears in 14 other reports" on the review and track screens.
+- **Cyber Cell Desk** (`/desk`). The officer's side: an urgency-sorted queue (minutes since the money left, amount, repeat UPI IDs, completeness), a readiness checklist, linked cases and simulated hold, flag and assign actions.
 - **The 1930 lane** stays on every screen. Large text mode, a voice on/off switch, and a full Hindi interface are available too.
 
 ## How voice is handled
 
 | Situation | What the app does |
 | --- | --- |
+| Regional languages | Pick one of 11 languages. Transcription is told the language; read-back lines are translated and spoken in it; yes/no words are understood in each. |
 | Silence | Recording stops 2.2 s after the person stops speaking, and always by 90 s. |
 | Too quiet or noisy | The app measures the noise floor in the first 400 ms. If no speech rises above it, it says "Awaaz saaf nahi aayi, phone thoda paas laake phir se boliye". After two failed tries it opens the typing box with whatever was heard. |
 | Accents | Every transcription request carries a vocabulary hint: payment apps, scam words, UPI handles (@ybl, @okaxis), and number words such as hazaar, lakh and sau. |
@@ -75,7 +82,7 @@ Local development:
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm test           # 36 unit tests for numbers, extraction, intents, secrets, legal table, radar
+npm test           # 45 unit tests: numbers, extraction, intents, secrets, legal table, radar, priority, scam check, evidence chain
 npm run lint
 npm run build
 ```

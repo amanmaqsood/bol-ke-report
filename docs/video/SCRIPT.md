@@ -58,9 +58,9 @@ SHOW: click **Scam Radar**, press the mic button.
 SAY TO THE APP: *"rahul dot k at the rate ybl"*
 **"Before you pay, ask. My report now warns the next person who is about to send money to the same ID."**
 
-### 2:20 – 2:38 · Under the hood
-SHOW: home page, scroll to the "Say it in Hinglish" table.
-**"It's built for real Indian speech: noise, accents and mixed languages. If someone says an OTP out loud, it's removed. Every AI step has a fallback, so the whole app even runs without an API key, with one Docker command."**
+### 2:20 – 2:38 · More languages, and the other side
+SHOW: home page, the "11 languages" line cycling; then open **Cyber Cell Desk** from the footer.
+**"It listens in eleven Indian languages and answers in the same one. And on the other side, a cyber cell desk sorts every report by how much time is left to stop the money, with the UTR, the evidence and repeat UPI IDs already linked."**
 
 ### 2:38 – 2:52 · Close
 SHOW: the dark "Money left your account" banner at the bottom of the home page.
