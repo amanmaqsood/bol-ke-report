@@ -6,7 +6,7 @@ export function cn(...c: (string | false | null | undefined)[]) {
   return c.filter(Boolean).join(" ");
 }
 
-type BtnProps = React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "ink" | "ghost" | "sos" | "quiet"; size?: "md" | "lg" };
+type BtnProps = React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "ink" | "ghost" | "sos" | "quiet" | "green"; size?: "md" | "lg" };
 
 const styles = {
   primary: "cta-gradient text-white shadow-[var(--shadow-cta)] hover:brightness-105",

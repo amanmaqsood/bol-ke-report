@@ -227,8 +227,9 @@ export function extractFacts(text: string, now = new Date()): Facts {
 }
 
 /** Overwrites only the fields the new utterance actually mentions. */
-export function mergeFacts(base: Facts, update: Facts): Facts {
+export function mergeFacts(base: Facts, update: Facts | undefined | null): Facts {
   const out: Facts = { ...base };
+  if (!update) return out;
   (Object.keys(update) as (keyof Facts)[]).forEach((k) => {
     const v = update[k];
     if (v !== undefined && v !== null && v !== "") (out as Record<string, unknown>)[k] = v;

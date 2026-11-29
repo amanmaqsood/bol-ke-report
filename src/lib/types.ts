@@ -1,5 +1,8 @@
 export type Lang = "en" | "hi";
 
+/** Languages the citizen can speak in. The interface itself is English or Hindi. */
+export type VoiceLang = "en" | "hi" | "ta" | "te" | "bn" | "mr" | "gu" | "kn" | "ml" | "pa" | "or";
+
 /** What kind of harm the citizen is reporting. */
 export type Category = "money" | "other";
 
@@ -73,7 +76,21 @@ export interface Draft {
   evidence?: Evidence;
   complaint?: string;
   step?: Step;
+  /** Language the citizen spoke in. */
+  voiceLang?: VoiceLang;
+  /** When key moments happened, for the evidence log. */
+  marks?: Partial<Record<LogType, number>>;
   updatedAt: number;
+}
+
+export type LogType = "story" | "confirmed" | "evidence" | "drafted" | "consent" | "submitted";
+
+export interface LogEntry {
+  type: LogType;
+  at: number;
+  detail: string;
+  prev: string;
+  hash: string;
 }
 
 export type Step = "story" | "facts" | "proof" | "review";
@@ -83,4 +100,5 @@ export interface Report extends Draft {
   submittedAt: number;
   consents: { freeze: boolean; flag: boolean };
   identityChecked: boolean;
+  log?: LogEntry[];
 }

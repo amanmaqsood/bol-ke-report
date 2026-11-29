@@ -1,7 +1,8 @@
 import "server-only";
 import OpenAI from "openai";
 import { z } from "zod";
-import type { Facts, Lang, ScamType } from "./types";
+import type { Facts, Lang, ScamType, VoiceLang } from "./types";
+import { voiceLang } from "./languages";
 
 // Five bounded model calls. Each one has a timeout and returns null on any
 // failure, so the caller falls back to deterministic code and the citizen's
@@ -29,16 +30,20 @@ export const VOCABULARY =
   "CBI, digital arrest, hazaar, lakh, crore, sau, rupaye, @ybl, @okaxis, @okhdfcbank, @oksbi, @paytm, @ibl, @axl, @upi, " +
   "bhej diye, kat gaye, aaj, kal, parso, subah, shaam, raat, 1930";
 
-export async function transcribe(file: File, lang: Lang): Promise<{ text: string; confidence: number | null } | null> {
+export async function transcribe(file: File, lang: VoiceLang): Promise<{ text: string; confidence: number | null } | null> {
   if (!aiEnabled()) return null;
+  const name = voiceLang(lang).english;
+  const mixed = lang === "en" || lang === "hi";
   try {
     const res = await ai().audio.transcriptions.create({
       file,
       model: TRANSCRIBE_MODEL,
       response_format: "json",
       include: ["logprobs"],
+      // Hindi and English are often mixed, so the model detects the language itself.
+      ...(mixed ? {} : { language: lang }),
       prompt:
-        `The speaker is reporting an online money fraud in India, in ${lang === "hi" ? "Hindi or Hinglish" : "English, Hindi or Hinglish"}. ` +
+        `The speaker is reporting an online money fraud in India, in ${mixed ? "English, Hindi or Hinglish" : `${name}, possibly mixed with English`}. ` +
         `Write numbers as digits. Keep UPI IDs exact. Vocabulary: ${VOCABULARY}`,
     });
     const logprobs = (res as { logprobs?: { logprob: number }[] }).logprobs;
@@ -46,6 +51,83 @@ export async function transcribe(file: File, lang: Lang): Promise<{ text: string
     return { text: res.text.trim(), confidence };
   } catch (e) {
     console.error("transcribe failed", (e as Error).message);
+    return null;
+  }
+}
+
+const translations = new Map<string, string[]>();
+
+/** Translates short spoken lines into the citizen's language. Numbers, UPI IDs and app names stay as they are. */
+export async function translateLines(lines: string[], lang: VoiceLang): Promise<string[] | null> {
+  if (!aiEnabled() || !lines.length) return null;
+  const key = `${lang}|${lines.join("\u0001")}`;
+  const hit = translations.get(key);
+  if (hit) return hit;
+  try {
+    const res = await ai().responses.create({
+      model: MODEL,
+      input: [
+        {
+          role: "system",
+          content:
+            `Translate each line into natural, simple spoken ${voiceLang(lang).english} for a worried person in India, in the native script. ` +
+            "Keep numbers, rupee amounts, UPI IDs, app names and reference numbers exactly as written. Keep the same number of lines, in order.",
+        },
+        { role: "user", content: JSON.stringify(lines) },
+      ],
+      text: {
+        format: {
+          type: "json_schema",
+          name: "lines",
+          strict: true,
+          schema: { type: "object", additionalProperties: false, required: ["lines"], properties: { lines: { type: "array", items: { type: "string" } } } },
+        },
+      },
+    });
+    const out = (JSON.parse(res.output_text) as { lines: string[] }).lines;
+    if (out.length !== lines.length) return null;
+    if (translations.size > 500) translations.clear();
+    translations.set(key, out);
+    return out;
+  } catch (e) {
+    console.error("translate failed", (e as Error).message);
+    return null;
+  }
+}
+
+const CHECK_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["verdict", "scam_type", "reasons"],
+  properties: {
+    verdict: { type: "string", enum: ["likely_scam", "suspicious", "no_pattern"] },
+    scam_type: { type: ["string", "null"] },
+    reasons: { type: "array", items: { type: "string" } },
+  },
+};
+
+/** A second opinion on a suspicious message, in plain words. */
+export async function checkWithAI(text: string, lang: Lang): Promise<{ verdict: string; scamType: string | null; reasons: string[] } | null> {
+  if (!aiEnabled()) return null;
+  try {
+    const res = await ai().responses.create({
+      model: MODEL,
+      input: [
+        {
+          role: "system",
+          content:
+            "You help people in India decide whether a message or call is a scam. Judge only from the text given. " +
+            "verdict: likely_scam, suspicious, or no_pattern. scam_type: one of job, kyc, customer_care, investment, upi_collect, digital_arrest, sextortion, marketplace, loan_app, lottery, hacking, fake_profile, harassment, other, or null. " +
+            `reasons: at most 3 short reasons in ${lang === "hi" ? "simple Hindi (Devanagari)" : "plain English"}, each under 15 words, quoting the suspicious part.`,
+        },
+        { role: "user", content: text.slice(0, 2000) },
+      ],
+      text: { format: { type: "json_schema", name: "check", strict: true, schema: CHECK_SCHEMA } },
+    });
+    const o = JSON.parse(res.output_text) as { verdict: string; scam_type: string | null; reasons: string[] };
+    return { verdict: o.verdict, scamType: o.scam_type, reasons: o.reasons.slice(0, 3) };
+  } catch (e) {
+    console.error("check failed", (e as Error).message);
     return null;
   }
 }
@@ -206,18 +288,16 @@ export async function readReceiptWithAI(dataUrl: string) {
   }
 }
 
-export async function speakWithAI(text: string, lang: Lang): Promise<ArrayBuffer | null> {
+export async function speakWithAI(text: string, lang: VoiceLang): Promise<ArrayBuffer | null> {
   if (!aiEnabled()) return null;
+  const name = lang === "en" ? "Indian English" : voiceLang(lang).english;
   try {
     const res = await ai().audio.speech.create({
       model: TTS_MODEL,
       voice: TTS_VOICE,
       input: text.slice(0, 600),
       response_format: "mp3",
-      instructions:
-        lang === "hi"
-          ? "Speak natural Hindi with a warm, calm Indian voice, at a slightly slow pace. The listener may be upset after losing money."
-          : "Speak Indian English with a warm, calm voice, at a slightly slow pace. The listener may be upset after losing money. Read numbers clearly.",
+      instructions: `Speak natural ${name} with a warm, calm Indian voice, at a slightly slow pace. The listener may be upset after losing money. Read numbers and IDs clearly.`,
     });
     return await res.arrayBuffer();
   } catch (e) {

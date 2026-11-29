@@ -8,6 +8,7 @@ import { Mark, cn } from "./ui";
 const NAV = [
   ["/", "nav.home"],
   ["/report", "nav.report"],
+  ["/check", "nav.check"],
   ["/radar", "nav.radar"],
   ["/playbook", "nav.playbook"],
   ["/reports", "nav.reports"],
@@ -24,7 +25,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-xl focus:bg-card focus:px-4 focus:py-2">
         Skip to content
       </a>
-      <div className="border-b border-line bg-paper-2/70 text-[0.78rem] text-muted">
+      <div className="border-b border-line bg-paper-2/70 text-[0.78rem] text-muted print:hidden">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-1.5">
           <p className="truncate">{t("strip")}</p>
           <Link href="/whats-real" className="shrink-0 font-semibold text-saffron-deep hover:underline">
@@ -32,20 +33,20 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </Link>
         </div>
       </div>
-      <header className="sticky top-0 z-30 border-b border-line/70 bg-paper/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-line/70 bg-paper/85 backdrop-blur-xl print:hidden">
         <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-3 sm:gap-3 sm:px-5">
           <Link href="/" className="flex items-center gap-2.5" aria-label={t("brand")}>
             <Mark className="size-8" />
             <span className="whitespace-nowrap text-lg font-bold tracking-tight sm:text-[1.35rem]">{t("brand")}</span>
           </Link>
-          <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label="Main">
+          <nav className="ml-4 hidden items-center gap-0.5 xl:flex" aria-label="Main">
             {NAV.map(([href, key]) => (
               <Link
                 key={href}
                 href={href}
                 aria-current={active(href) ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-3.5 py-1.5 text-[0.95rem] font-medium text-ink/70 transition-colors hover:text-ink",
+                  "whitespace-nowrap rounded-full px-3 py-1.5 text-[0.95rem] font-medium text-ink/70 transition-colors hover:text-ink",
                   active(href) && "bg-saffron-soft text-ink",
                 )}
               >
@@ -90,12 +91,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
             </a>
           </div>
         </div>
-        <nav className="flex gap-1 overflow-x-auto px-4 pb-2.5 [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden" aria-label="Main mobile">
+        <nav className="flex gap-1 overflow-x-auto px-4 pb-2.5 [scrollbar-width:none] xl:hidden [&::-webkit-scrollbar]:hidden" aria-label="Main mobile">
           {NAV.map(([href, key]) => (
             <Link
               key={href}
               href={href}
-              className={cn("shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium text-ink/70", active(href) && "bg-saffron-soft text-ink")}
+              className={cn("shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium text-ink/70", active(href) && "bg-saffron-soft text-ink")}
             >
               {t(key)}
             </Link>
@@ -107,7 +108,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      <footer className="mt-20 border-t border-line bg-card">
+      <footer className="mt-20 border-t border-line bg-card print:hidden">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 md:grid-cols-[1.3fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
@@ -126,6 +127,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
               {NAV.slice(1).map(([href, key]) => (
                 <li key={href}><Link href={href} className="hover:text-ink">{t(key)}</Link></li>
               ))}
+              <li><Link href="/desk" className="font-semibold text-ink hover:underline">{t("nav.desk")} →</Link></li>
             </ul>
           </div>
           <div className="text-sm">

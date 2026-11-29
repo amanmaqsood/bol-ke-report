@@ -6,6 +6,9 @@ import { Check, Circle, Loader2, Phone, Volume2 } from "lucide-react";
 import { useApp } from "./app-provider";
 import { Button, Card, Pill, cn } from "./ui";
 import { CountUp, Stamp } from "./motion";
+import { ActionKit, PrintableComplaint } from "./action-kit";
+import { checkHandle } from "@/lib/radar";
+import { AlertTriangle } from "lucide-react";
 import { useVoice } from "@/hooks/use-voice";
 import { store } from "@/lib/store";
 import { SPOKEN } from "@/lib/i18n";
@@ -96,12 +99,16 @@ export function Track() {
   }
 
   const amount = report.facts.amount;
+  const cluster = report.facts.handle
+    ? checkHandle(report.facts.handle, store.reports().filter((r) => r.consents.flag && r.facts.handle).map((r) => ({ handle: r.facts.handle!, type: r.facts.scamType ?? "other", amount: r.facts.amount ?? 0, city: "—", daysAgo: 0 })))
+    : null;
   const secs = (now - report.submittedAt) / 1000;
   const heldShare = 0.45 + hash(report.ref) * 0.35;
   const held = amount !== undefined && report.consents.freeze && secs >= 4 ? Math.round((amount * heldShare) / 100) * 100 : 0;
 
   return (
-    <div className="relative mx-auto max-w-5xl overflow-x-clip px-4 py-10">
+    <>
+    <div className="relative mx-auto max-w-5xl overflow-x-clip px-4 py-10 print:hidden">
       <Stamp label={lang === "hi" ? "दर्ज" : "REGISTERED"} className="absolute right-2 top-3 size-24 sm:right-10 sm:top-2 sm:size-44" />
       <div className="flex flex-wrap items-end justify-between gap-4 pr-24 sm:pr-48">
         <div>
@@ -114,6 +121,16 @@ export function Track() {
           <a href="tel:1930" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-sos px-5 font-semibold text-white"><Phone className="size-4" /> 1930</a>
         </div>
       </div>
+
+      {cluster && cluster.count > 1 && (
+        <div className="mt-6 flex items-start gap-4 rounded-[var(--radius-card)] bg-sos-soft p-5 ring-1 ring-[#f6d4d4]">
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white text-sos"><AlertTriangle className="size-6" /></span>
+          <div>
+            <p className="font-bold text-[#991b1b]">{t("cluster.title", { n: cluster.count - 1, handle: report.facts.handle ?? "" })}</p>
+            <p className="mt-1 text-sm text-[#991b1b]/80">{t("cluster.sub")}</p>
+          </div>
+        </div>
+      )}
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1.1fr]">
         <div className="space-y-6">
@@ -180,6 +197,9 @@ export function Track() {
           <p className="text-sm text-muted">{t("track.call")}</p>
         </div>
       </div>
+      <ActionKit report={report} voice={voice} />
     </div>
+    <PrintableComplaint report={report} />
+    </>
   );
 }

@@ -171,3 +171,81 @@ describe("devanagari scam signals", () => {
     expect(extractFacts("OLX वाले buyer ने Google Pay पर request भेजी, बोला पैसे मिलेंगे, मैंने PIN डाला").scamType).toBe("upi_collect");
   });
 });
+
+import { priorityScore } from "./priority";
+import { checkMessage } from "./check";
+import { buildLog, verifyLog } from "./evidence";
+import { callScript, bankLetter } from "./actions";
+import { toAsciiDigits as digits } from "./numbers";
+import type { Report } from "./types";
+
+describe("indian scripts and languages", () => {
+  it("reads digits in every Indian script", () => {
+    expect(digits("১৮০০০ ১৮০০০")).toBe("18000 18000"); // Bengali
+    expect(digits("௧௮௦௦௦")).toBe("18000"); // Tamil
+    expect(digits("౧౮౦౦౦")).toBe("18000"); // Telugu
+    expect(digits("૧૮૦૦૦")).toBe("18000"); // Gujarati
+    expect(digits("੧੮੦੦੦")).toBe("18000"); // Gurmukhi
+  });
+  it("hears yes and no in regional languages", () => {
+    expect(parseIntent("ஆமா").kind).toBe("yes");
+    expect(parseIntent("అవును").kind).toBe("yes");
+    expect(parseIntent("ಇಲ್ಲ").kind).toBe("no");
+    expect(parseIntent("না").kind).toBe("no");
+  });
+});
+
+describe("priority", () => {
+  it("puts a fresh, large, clustered report at the top", () => {
+    const hot = priorityScore({ facts: { amount: 150000, scamType: "digital_arrest" }, minutesSince: 40, clusterCount: 6, hasUtr: true, hasEvidence: true });
+    const cold = priorityScore({ facts: { amount: 500 }, minutesSince: 5000, clusterCount: 0, hasUtr: false, hasEvidence: false });
+    expect(hot.level).toBe("critical");
+    expect(cold.level).toBe("normal");
+    expect(hot.score).toBeGreaterThan(cold.score);
+  });
+});
+
+describe("scam check", () => {
+  it("flags a fake KYC message", () => {
+    const r = checkMessage("Dear customer your SBI account will be blocked today. Update KYC immediately at http://sbi-kyc.in and share OTP");
+    expect(r.verdict).toBe("likely_scam");
+    expect(r.type).toBe("kyc");
+    expect(r.flags.map((f) => f.id)).toEqual(expect.arrayContaining(["otp", "urgent", "block", "link"]));
+  });
+  it("finds a UPI ID in the message", () => {
+    expect(checkMessage("Pay registration fee 499 to hrdesk.jobs@ybl to start task").handle).toBe("hrdesk.jobs@ybl");
+  });
+  it("does not cry wolf on an ordinary message", () => {
+    expect(checkMessage("Mummy, I will reach home by 8, keep dinner ready").verdict).toBe("no_pattern");
+  });
+});
+
+describe("evidence log and action kit", () => {
+  const report: Report = {
+    id: "x", ref: "BKR-261129-12345", category: "money", lang: "en", story: "Telegram pe job ke liye 18000 bheje",
+    facts: { amount: 18000, app: "PhonePe", handle: "rahul.k@ybl", scamType: "job" }, confirmed: ["amount"], skipped: [],
+    evidence: { source: "sample", fileName: "r.svg", sha256: "ab".repeat(32), utr: "412345678901" },
+    complaint: "Subject: test", updatedAt: 0, submittedAt: 1000, consents: { freeze: true, flag: true }, identityChecked: false,
+  };
+  it("builds a chain that verifies, and breaks when edited", async () => {
+    const log = await buildLog(report, 1000, report.ref);
+    expect(log).toHaveLength(6);
+    expect(await verifyLog(log)).toBe(-1);
+    const tampered = log.map((e, i) => (i === 2 ? { ...e, detail: "Screenshot fingerprint changed" } : e));
+    expect(await verifyLog(tampered)).toBe(2);
+  });
+  it("writes a 1930 script and a bank letter from confirmed facts", () => {
+    const s = callScript(report, "en");
+    expect(s).toContain("₹18,000");
+    expect(s).toContain("4123 4567 8901");
+    expect(bankLetter(report, "en").subject).toContain("412345678901");
+  });
+});
+
+describe("scam check: digital arrest description", () => {
+  it("catches secrecy, fear and pay-to-clear", () => {
+    const r = checkMessage("A man on video call says he is from CBI, my Aadhaar is linked to a drugs parcel, I must not disconnect or tell anyone, and pay to clear my name.");
+    expect(r.flags.map((f) => f.id)).toEqual(expect.arrayContaining(["authority", "secret", "fear", "payToEarn"]));
+    expect(r.verdict).toBe("likely_scam");
+  });
+});

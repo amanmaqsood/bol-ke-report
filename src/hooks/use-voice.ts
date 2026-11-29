@@ -1,7 +1,8 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { redactSecrets, type SecretKind } from "@/lib/sensitive";
-import type { Lang } from "@/lib/types";
+import type { VoiceLang } from "@/lib/types";
+import { voiceLang } from "@/lib/languages";
 
 // One hook for listening and speaking.
 // Listening: with a server key, the mic is recorded and sent for
@@ -46,7 +47,7 @@ function pickMime() {
   return "";
 }
 
-export function useVoice({ lang, ai, voiceOn }: { lang: Lang; ai: boolean | null; voiceOn: boolean }) {
+export function useVoice({ lang, ai, voiceOn }: { lang: VoiceLang; ai: boolean | null; voiceOn: boolean }) {
   const [state, setState] = useState<VoiceState>("idle");
   const [level, setLevel] = useState(0);
   const [elapsed, setElapsed] = useState(0);
@@ -182,7 +183,7 @@ export function useVoice({ lang, ai, voiceOn }: { lang: Lang; ai: boolean | null
     if (!Ctor) throw "unsupported" as VoiceError;
     return new Promise<Heard>((resolve, reject) => {
       const rec = new Ctor();
-      rec.lang = lang === "hi" ? "hi-IN" : "en-IN";
+      rec.lang = voiceLang(lang).bcp47;
       rec.interimResults = true;
       rec.continuous = true;
       let finalText = "";
@@ -274,7 +275,7 @@ export function useVoice({ lang, ai, voiceOn }: { lang: Lang; ai: boolean | null
       const synth = window.speechSynthesis;
       if (!synth) return resolve();
       const u = new SpeechSynthesisUtterance(text);
-      const want = lang === "hi" ? "hi-IN" : "en-IN";
+      const want = voiceLang(lang).bcp47;
       const voices = synth.getVoices();
       u.voice = voices.find((v) => v.lang === want) ?? voices.find((v) => v.lang.startsWith(lang)) ?? null;
       u.lang = want;

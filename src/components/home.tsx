@@ -10,6 +10,8 @@ import { Journey } from "./journey";
 import { CountUp, FloatingObjects, RadarSweep, Reveal, Spotlight, Ticker, VoiceRibbons } from "./motion";
 import { ButtonLink, Card, cn } from "./ui";
 import { QUICK_STARTS, SCAM_ART } from "@/lib/scams";
+import { VOICE_LANGS } from "@/lib/languages";
+import { useEffect } from "react";
 import { PLAYBOOK } from "@/lib/playbook";
 import { reportsThisWeek, topClusters } from "@/lib/radar";
 import { SCAM_LABEL } from "@/lib/scams";
@@ -79,9 +81,7 @@ export function Home() {
               </Link>
             </div>
             <div className="mt-6 flex flex-wrap gap-2">
-              {["Hindi", "English", "Hinglish", "हिंदी"].map((l) => (
-                <span key={l} className="rounded-full bg-card px-4 py-1.5 text-sm font-medium ring-1 ring-line">{l}</span>
-              ))}
+              <RotatingHello />
               <span className="px-2 py-1.5 text-sm text-muted">{t("home.speak.sub")}</span>
             </div>
           </div>
@@ -280,5 +280,24 @@ export function Home() {
         </div>
       </section>
     </>
+  );
+}
+
+/** "Say what happened" cycling through all eleven languages the app listens to. */
+function RotatingHello() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setI((v) => (v + 1) % VOICE_LANGS.length), 1800);
+    return () => clearInterval(id);
+  }, []);
+  const l = VOICE_LANGS[i];
+  return (
+    <span className="inline-flex items-center gap-3 rounded-full bg-card py-1.5 pl-1.5 pr-5 ring-1 ring-line">
+      <span className="rounded-full bg-ink px-3 py-1 text-sm font-semibold text-white">{VOICE_LANGS.length} languages</span>
+      <span key={l.code} className="rise text-[0.95rem] font-semibold" lang={l.bcp47}>
+        {l.hello} <span className="font-normal text-muted">· {l.native}</span>
+      </span>
+    </span>
   );
 }

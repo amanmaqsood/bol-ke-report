@@ -10,18 +10,30 @@ import { useApp } from "./app-provider";
 import { SosLane } from "./sos";
 import { SpeakingBars, VoiceOrb } from "./voice-orb";
 import { LiveWave, VoiceRibbons } from "./motion";
+import { LanguagePicker } from "./language-picker";
 import { Button, Card, IconTile, Pill, cn } from "./ui";
 import { useVoice, type VoiceError } from "@/hooks/use-voice";
 import { SPOKEN } from "@/lib/i18n";
 import { newDraft, store } from "@/lib/store";
 import { QUICK_STARTS, SCAM_LABEL } from "@/lib/scams";
-import { FACT_LABEL, QUESTIONS, factValue, missingFacts, newRef, readBackLines, requiredFacts, spellHandle, spokenRupees } from "@/lib/describe";
+import { FACT_LABEL, QUESTIONS, factValue, missingFacts, newRef, readBackLines, requiredFacts, spellHandle, spokenRupees, templateComplaint } from "@/lib/describe";
 import { detectOnBehalf, parseIntent } from "@/lib/intents";
 import { extractFacts, guessCategory, mergeFacts } from "@/lib/extract";
 import { sectionLabel, sectionsFor } from "@/lib/legal";
 import { playFor } from "@/lib/playbook";
 import { formatINR, toAsciiDigits } from "@/lib/numbers";
-import type { Draft, Evidence, FactKey, Facts, Report, Step } from "@/lib/types";
+import { localizeLines } from "@/lib/localize";
+import { buildLog } from "@/lib/evidence";
+import { checkHandle } from "@/lib/radar";
+import type { Draft, Evidence, FactKey, Facts, LogType, Report, Step, VoiceLang } from "@/lib/types";
+
+/** Spoken lines follow the language the citizen speaks: Hindi lines for Hindi, English as the source for every other language. */
+const spokenLang = (vl: VoiceLang) => (vl === "hi" ? "hi" : "en");
+const spoken = (v: { en: string; hi: string }, vl: VoiceLang) => v[spokenLang(vl)];
+
+function mark(d: Draft, type: LogType): Partial<Draft> {
+  return { marks: { ...(d.marks ?? {}), [type]: d.marks?.[type] ?? Date.now() } };
+}
 
 const STEPS: Step[] = ["story", "facts", "proof", "review"];
 
@@ -48,7 +60,9 @@ export function ReportFlow() {
   const { t, lang, pick, ai } = app;
   const router = useRouter();
   const params = useSearchParams();
-  const voice = useVoice({ lang, ai, voiceOn: app.voiceOn });
+  const voice = useVoice({ lang: app.voiceLang, ai, voiceOn: app.voiceOn });
+  const vl = app.voiceLang;
+  const sl = spokenLang(vl);
 
   const [draft, setDraftState] = useState<Draft | null>(null);
   const draftRef = useRef<Draft | null>(null);
@@ -113,9 +127,11 @@ export function ReportFlow() {
   };
 
   // ---------- voice helpers ----------
+  const sp = useCallback((v: { en: string; hi: string }) => spoken(v, vl), [vl]);
   const say = useCallback(async (lines: string | string[], onLine?: (i: number) => void) => {
-    await voice.speak(lines, onLine);
-  }, [voice]);
+    const list = Array.isArray(lines) ? lines : [lines];
+    await voice.speak(await localizeLines(list, vl), onLine);
+  }, [voice, vl]);
 
   const handleVoiceError = useCallback(async (e: unknown) => {
     const err = (typeof e === "string" ? e : "failed") as VoiceError;
@@ -132,14 +148,14 @@ export function ReportFlow() {
       return;
     }
     setNotice({ tone: "warn", text: t(err === "noisy" ? "err.noisy" : "err.quiet") });
-    await say(pick(SPOKEN.quiet));
-  }, [pick, say, t, voice.interim]);
+    await say(sp(SPOKEN.quiet));
+  }, [say, sp, t, voice.interim]);
 
   const warnSecrets = useCallback(async (found: string[]) => {
     if (!found.length) return;
     setNotice({ tone: "warn", text: t("err.secret") });
-    await say(pick(SPOKEN.secret));
-  }, [pick, say, t]);
+    await say(sp(SPOKEN.secret));
+  }, [say, sp, t]);
 
   // ---------- story ----------
   async function readStory(text: string, base?: Draft, fromSample = false) {
@@ -150,9 +166,10 @@ export function ReportFlow() {
     let story = text;
     try {
       const r = await fetch("/api/extract", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, today: todayIso() }) });
-      const j = (await r.json()) as { facts: Facts; secrets: string[]; text: string };
-      facts = j.facts;
-      story = j.text ?? text;
+      const j = (await r.json().catch(() => ({}))) as { facts?: Facts; secrets?: string[]; text?: string };
+      // A failed or rate-limited request falls back to the built-in rules.
+      facts = r.ok && j.facts ? j.facts : extractFacts(text);
+      story = r.ok && j.text ? j.text : text;
       await warnSecrets(j.secrets ?? []);
     } catch {
       facts = extractFacts(text);
@@ -168,6 +185,8 @@ export function ReportFlow() {
       lang,
       onBehalf: relation ? { relation, victimName: d.onBehalf?.victimName ?? "", helperName: d.onBehalf?.helperName ?? "", consent: false } : d.onBehalf,
       step: "facts",
+      voiceLang: vl,
+      marks: { ...(d.marks ?? {}), story: d.marks?.story ?? Date.now() },
     };
     setDraft(next);
     failures.current = 0;
@@ -183,7 +202,7 @@ export function ReportFlow() {
     try {
       if (!greeted.current) {
         greeted.current = true;
-        await say(pick(SPOKEN.greet));
+        await say(sp(SPOKEN.greet));
       }
       const heard = await voice.listen();
       await warnSecrets(heard.secrets);
@@ -196,15 +215,15 @@ export function ReportFlow() {
   // ---------- facts: read back, listen, correct ----------
   async function readBack(d: Draft, onlyKeys?: FactKey[]) {
     const token = ++flowToken.current;
-    const lines = readBackLines(d, lang).filter((l) => !onlyKeys || onlyKeys.includes(l.key));
+    const lines = readBackLines(d, sl).filter((l) => !onlyKeys || onlyKeys.includes(l.key));
     if (lines.length) {
-      await say([...lines.map((l) => l.line), pick(SPOKEN.confirm)], (i) => setHighlight(i >= 0 && i < lines.length ? lines[i].key : null));
+      await say([...lines.map((l) => l.line), sp(SPOKEN.confirm)], (i) => setHighlight(i >= 0 && i < lines.length ? lines[i].key : null));
     }
     setHighlight(null);
     if (token !== flowToken.current) return;
     if (d.facts.amount !== undefined && d.facts.amount >= 10000 && (!onlyKeys || onlyKeys.includes("amount"))) {
       setHighlight("amount");
-      await say(`${pick(SPOKEN.bigAmount)} ${spokenRupees(d.facts.amount, lang)}.`);
+      await say(`${sp(SPOKEN.bigAmount)} ${spokenRupees(d.facts.amount, sl)}.`);
       setHighlight(null);
     }
     if (token !== flowToken.current) return;
@@ -239,7 +258,7 @@ export function ReportFlow() {
       const changed = (Object.keys(intent.facts) as (keyof Facts)[]).filter((k) => k !== "scamType" && intent.facts[k] !== undefined) as FactKey[];
       const next = { ...d, facts: mergeFacts(d.facts, intent.facts), confirmed: d.confirmed.filter((k) => !changed.includes(k)) };
       setDraft(next);
-      await say(pick(SPOKEN.updated));
+      await say(sp(SPOKEN.updated));
       if (context === "ask" && asking && changed.includes(asking)) {
         const n2 = { ...next, confirmed: [...new Set([...next.confirmed, asking])] };
         setDraft(n2);
@@ -254,10 +273,10 @@ export function ReportFlow() {
       return askNext(next);
     }
     if (intent.kind === "no") {
-      await say(lang === "hi" ? "कौन सी बात गलत है? सही बात बोलिए।" : "Which detail is wrong? Say the correct one.");
+      await say(sl === "hi" ? "कौन सी बात गलत है? सही बात बोलिए।" : "Which detail is wrong? Say the correct one.");
       return listenForAnswer("confirm");
     }
-    await say(pick(SPOKEN.unclear));
+    await say(sp(SPOKEN.unclear));
     failures.current++;
     if (failures.current < 3) return listenForAnswer(context);
   }
@@ -266,14 +285,15 @@ export function ReportFlow() {
     const missing = missingFacts(d);
     if (!missing.length) {
       setAsking(null);
+      update(mark(d, "confirmed"));
       goStep("proof");
-      if (d.category === "money") void say(pick(SPOKEN.proof));
+      if (d.category === "money") void say(sp(SPOKEN.proof));
       return;
     }
     const key = missing[0];
     setAsking(key);
     setHighlight(key);
-    await say(pick(QUESTIONS[key]));
+    await say(sp(QUESTIONS[key]));
     setHighlight(null);
     await listenForAnswer("ask");
   }
@@ -333,6 +353,7 @@ export function ReportFlow() {
                 <VoiceRibbons className="opacity-60" />
                 <h1 className="display relative text-[clamp(2rem,5vw,3.2rem)]">{t(draft.category === "other" ? "story.title.other" : "story.title")}</h1>
                 <p className="relative mx-auto mt-3 max-w-xl text-muted">{t("story.sub")}</p>
+                <LanguagePicker className="relative mx-auto mt-6 max-w-2xl" />
                 <div className="relative mt-10 grid place-items-center">
                   <span className={cn("aura absolute size-44 rounded-full transition-opacity duration-500", voice.state === "listening" ? "opacity-70" : "opacity-25")} aria-hidden="true" />
                   <VoiceOrb
@@ -645,7 +666,7 @@ function ProofStep({ draft, update, onNext, voice }: { draft: Draft; update: (p:
         else setNote(t("proof.nokey"));
       } else setNote(t("proof.nokey"));
     }
-    update({ evidence: { source, fileName: file.name, sha256: hash, ...read } });
+    update({ evidence: { source, fileName: file.name, sha256: hash, ...read }, ...mark(draft, "evidence") });
     setReading(false);
   }
 
@@ -768,7 +789,8 @@ function ProofStep({ draft, update, onNext, voice }: { draft: Draft; update: (p:
 }
 
 function ReviewStep({ draft, update, voice, onSubmitted }: { draft: Draft; update: (p: Partial<Draft>) => void; voice: ReturnType<typeof useVoice>; onSubmitted: (ref: string) => void }) {
-  const { t, lang, pick } = useApp();
+  const { t, lang, voiceLang } = useApp();
+  const speakLine = async (v: { en: string; hi: string }) => voice.speak(await localizeLines([spoken(v, voiceLang)], voiceLang));
   const [drafting, setDrafting] = useState(!draft.complaint);
   const [identity, setIdentity] = useState<"no" | "checking" | "yes">("no");
   const [freeze, setFreeze] = useState(draft.category === "money");
@@ -779,6 +801,7 @@ function ReviewStep({ draft, update, voice, onSubmitted }: { draft: Draft; updat
     draftRef.current = draft;
   }, [draft]);
   const sections = sectionsFor(draft.facts.scamType);
+  const cluster = draft.facts.handle ? checkHandle(draft.facts.handle) : null;
   const play = playFor(draft.facts.scamType);
 
   useEffect(() => {
@@ -790,33 +813,41 @@ function ReviewStep({ draft, update, voice, onSubmitted }: { draft: Draft; updat
       body: JSON.stringify({ draft: { ...draft, lang }, utr: draft.evidence?.utr }),
     })
       .then((r) => r.json())
-      .then((j: { complaint: string }) => {
+      .then((j: { complaint?: string }) => {
         if (!alive) return;
-        update({ complaint: j.complaint });
+        // If the server is busy or down, the citizen still gets a complete complaint.
+        const complaint = j.complaint || templateComplaint(draftRef.current, lang, draftRef.current.evidence?.utr);
+        update({ complaint, ...mark(draftRef.current, "drafted") });
         setDrafting(false);
-        void voice.speak(pick(SPOKEN.review));
+        void speakLine(SPOKEN.review);
       })
-      .catch(() => setDrafting(false));
+      .catch(() => {
+        if (!alive) return;
+        update({ complaint: templateComplaint(draftRef.current, lang, draftRef.current.evidence?.utr), ...mark(draftRef.current, "drafted") });
+        setDrafting(false);
+      });
     return () => {
       alive = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  function submit() {
+  async function submit() {
     const d = draftRef.current;
     if (sending) return;
     setSending(true);
     voice.hush();
     const ref = newRef();
+    const submittedAt = Date.now();
     const report: Report = {
       ...d,
       ref,
-      submittedAt: Date.now(),
+      submittedAt,
       consents: { freeze, flag },
       identityChecked: identity === "yes",
       evidence: d.evidence ? { ...d.evidence, previewUrl: undefined } : undefined,
     };
+    report.log = await buildLog(report, submittedAt, ref).catch(() => undefined);
     store.addReport(report);
     store.clearDraft();
     onSubmitted(ref);
@@ -826,20 +857,20 @@ function ReviewStep({ draft, update, voice, onSubmitted }: { draft: Draft; updat
     try {
       const heard = await voice.listen();
       const intent = parseIntent(heard.text, "submit");
-      if (intent.kind === "submit") submit();
-      else await voice.speak(pick(SPOKEN.review));
+      if (intent.kind === "submit") void submit();
+      else await speakLine(SPOKEN.review);
     } catch {
       /* buttons remain */
     }
   }
 
   async function recordConsent() {
-    await voice.speak(pick(SPOKEN.consent));
+    await speakLine(SPOKEN.consent);
     try {
       const heard = await voice.listen();
       const intent = parseIntent(heard.text, "submit");
       const yes = intent.kind === "submit" || intent.kind === "yes";
-      update({ onBehalf: { ...(draftRef.current.onBehalf ?? { relation: "", victimName: "", helperName: "" }), consent: yes, consentWords: heard.text } });
+      update({ onBehalf: { ...(draftRef.current.onBehalf ?? { relation: "", victimName: "", helperName: "" }), consent: yes, consentWords: heard.text }, ...mark(draftRef.current, "consent") });
     } catch {
       /* stays unrecorded */
     }
@@ -855,6 +886,16 @@ function ReviewStep({ draft, update, voice, onSubmitted }: { draft: Draft; updat
           <h1 className="display text-[clamp(2rem,5vw,3rem)]">{t("review.title")}</h1>
           <p className="mt-2 text-muted">{t("review.sub")}</p>
         </div>
+
+        {cluster && cluster.count > 0 && (
+          <div className="rise flex items-start gap-4 rounded-[var(--radius-card)] bg-sos-soft p-5 ring-1 ring-[#f6d4d4]">
+            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white text-sos"><AlertTriangle className="size-6" /></span>
+            <div>
+              <p className="font-bold text-[#991b1b]">{t("cluster.title", { n: cluster.count, handle: draft.facts.handle ?? "" })}</p>
+              <p className="mt-1 text-sm text-[#991b1b]/80">{t("cluster.sub")}</p>
+            </div>
+          </div>
+        )}
 
         <Card className="flex flex-wrap items-center justify-between gap-3 p-5">
           <div className="flex items-center gap-3">
@@ -933,7 +974,7 @@ function ReviewStep({ draft, update, voice, onSubmitted }: { draft: Draft; updat
         </Card>
 
         <div className="flex flex-wrap items-center gap-4">
-          <Button variant="primary" size="lg" disabled={!canSubmit || sending} onClick={submit}>
+          <Button variant="primary" size="lg" disabled={!canSubmit || sending} onClick={() => void submit()}>
             {sending ? <Loader2 className="size-5 animate-spin" /> : <Check className="size-5" />} {t("review.submit")}
           </Button>
           <button onClick={() => void sayToSubmit()} disabled={!canSubmit} className="flex items-center gap-2 font-semibold text-saffron-deep disabled:opacity-40">
