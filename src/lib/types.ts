@@ -1,7 +1,7 @@
 export type Lang = "en" | "hi";
 
 /** Languages the citizen can speak in. The interface itself is English or Hindi. */
-export type VoiceLang = "en" | "hi" | "ta" | "te" | "bn" | "mr" | "gu" | "kn" | "ml" | "pa" | "or";
+export type VoiceLang = "en" | "hi" | "ta" | "te" | "bn" | "mr" | "gu" | "kn" | "ml" | "pa" | "or" | "ur" | "as";
 
 /** What kind of harm the citizen is reporting. */
 export type Category = "money" | "other";

@@ -11,6 +11,7 @@ import { SosLane } from "./sos";
 import { SpeakingBars, VoiceOrb } from "./voice-orb";
 import { LiveWave, VoiceRibbons } from "./motion";
 import { LanguagePicker } from "./language-picker";
+import { MicCheck } from "./mic-check";
 import { Button, Card, IconTile, Pill, cn } from "./ui";
 import { useVoice, type VoiceError } from "@/hooks/use-voice";
 import { SPOKEN } from "@/lib/i18n";
@@ -370,9 +371,10 @@ export function ReportFlow() {
                   </p>
                 </div>
                 {voice.interim && (
-                  <p className="mx-auto mt-5 max-w-xl rounded-2xl rounded-tl-md bg-violet-soft px-5 py-3 text-left text-ink">{voice.interim}</p>
+                  <p dir="auto" className="mx-auto mt-5 max-w-xl rounded-2xl rounded-tl-md bg-violet-soft px-5 py-3 text-start text-ink">{voice.interim}</p>
                 )}
-                <p className="secondary mt-8 text-xs text-muted">{t("story.limit")} {t("story.privacy")}</p>
+                <MicCheck className="relative mt-6" />
+                <p className="secondary mt-6 text-xs text-muted">{t("story.limit")} {t("story.privacy")}</p>
               </div>
               <div className="space-y-4 p-6 sm:p-8">
                 {!typing ? (

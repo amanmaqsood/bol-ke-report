@@ -249,3 +249,16 @@ describe("scam check: digital arrest description", () => {
     expect(r.verdict).toBe("likely_scam");
   });
 });
+
+describe("urdu and assamese", () => {
+  it("reads Urdu digits and yes/no", () => {
+    expect(digits("۱۸۰۰۰")).toBe("18000");
+    expect(digits("١٨٠٠٠")).toBe("18000");
+    expect(parseIntent("ہاں").kind).toBe("yes");
+    expect(parseIntent("نہیں").kind).toBe("no");
+  });
+  it("hears Assamese yes and no", () => {
+    expect(parseIntent("হয়").kind).toBe("yes");
+    expect(parseIntent("নহয়").kind).toBe("no");
+  });
+});

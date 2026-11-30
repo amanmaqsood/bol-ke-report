@@ -14,11 +14,11 @@ export type Intent =
   | { kind: "repeat" }
   | { kind: "unclear" };
 
-const DEV = "[\\u0900-\\u0D7F]";
+const DEV = "[\\u0600-\\u06FF\\u0900-\\u0D7F]";
 const word = (w: string) => new RegExp(`(?<![a-z]|${DEV})(${w})(?![a-z]|${DEV})`, "i");
 
-const YES = word("haan|haa|ha|han|haanji|hanji|ji haan|ji|sahi|sahi hai|theek|thik|theek hai|correct|yes|yeah|yep|right|bilkul|okay|ok|done|हाँ|हां|हा|जी|सही|ठीक|बिल्कुल|aamaa|aama|aam|ஆமா|ஆம்|சரி|avunu|అవును|సరే|হ্যাঁ|হাঁ|ঠিক|ho|हो|બરાબર|હા|houdu|ಹೌದು|ಸರಿ|athe|അതെ|ശരി|ਹਾਂ|ਠੀਕ|ହଁ|ଠିକ");
-const NO = word("nahi|nahin|nai|na|no|nope|galat|wrong|not right|नहीं|नही|ना|गलत|ग़लत|illai|illa|இல்லை|தவறு|kaadu|కాదు|లేదు|না|ভুল|नाही|ના|ખોટું|ಇಲ್ಲ|ತಪ್ಪು|alla|അല്ല|ഇല്ല|ਨਹੀਂ|ਗਲਤ|ନା|ନାହିଁ");
+const YES = word("haan|haa|ha|han|haanji|hanji|ji haan|ji|sahi|sahi hai|theek|thik|theek hai|correct|yes|yeah|yep|right|bilkul|okay|ok|done|हाँ|हां|हा|जी|सही|ठीक|बिल्कुल|aamaa|aama|aam|ஆமா|ஆம்|சரி|avunu|అవును|సరే|হ্যাঁ|হাঁ|ঠিক|ho|हो|બરાબર|હા|houdu|ಹೌದು|ಸರಿ|athe|അതെ|ശരി|ਹਾਂ|ਠੀਕ|ହଁ|ଠିକ|ہاں|جی|ٹھیک|درست|হয়|ঠিক আছে");
+const NO = word("nahi|nahin|nai|na|no|nope|galat|wrong|not right|नहीं|नही|ना|गलत|ग़लत|illai|illa|இல்லை|தவறு|kaadu|కాదు|లేదు|না|ভুল|नाही|ના|ખોટું|ಇಲ್ಲ|ತಪ್ಪು|alla|അല്ല|ഇല്ല|ਨਹੀਂ|ਗਲਤ|ନା|ନାହିଁ|نہیں|غلط|নহয়|নাই");
 const SKIP = word("pata nahi|pata nahin|maloom nahi|malum nahi|nahi pata|don'?t know|do not know|not sure|skip|chhodo|chodo|aage|next|पता नहीं|मालूम नहीं|छोड़ो|आगे");
 const SUBMIT = word("bhejo|bhej do|bhej dijiye|submit|send|file karo|file it|darj karo|भेजो|भेज दो|सबमिट|दर्ज करो");
 const REPEAT = word("phir se|fir se|dobara|repeat|again|kya bola|samjha nahi|फिर से|दोबारा");

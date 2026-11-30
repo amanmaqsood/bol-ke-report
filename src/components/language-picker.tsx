@@ -20,6 +20,7 @@ export function LanguagePicker({ className, compact = false }: { className?: str
             onClick={() => setVoiceLang(l.code)}
             aria-pressed={voiceLang === l.code}
             title={l.english}
+            dir={l.rtl ? "rtl" : undefined}
             className={cn(
               "shrink-0 rounded-full px-3.5 py-1.5 text-[0.95rem] font-semibold ring-1 transition",
               voiceLang === l.code ? "bg-ink text-white ring-ink" : "bg-card/80 text-ink ring-line hover:bg-paper-2",

@@ -73,7 +73,7 @@
     <span class="pill" style="margin-left:24px;background:#fff;border:1.5px solid var(--line);color:var(--muted)">Civic services track · India Runs on Voice</span>
   </div>
   <h1 class="rel" style="margin-top:110px">Report fraud<br><span class="grad">by speaking.</span></h1>
-  <p class="rel lead" style="margin-top:40px;max-width:1000px">A voice-first way for anyone in India to report online money fraud, in 11 Indian languages including Hinglish. You speak, it reads every fact back, and it writes the complaint.</p>
+  <p class="rel lead" style="margin-top:40px;max-width:1000px">A voice-first way for anyone in India to report online money fraud, in 13 Indian languages including Hinglish. You speak, it reads every fact back, and it writes the complaint.</p>
   <img class="art" src="../../public/art3d/mic.png" style="right:120px;top:170px;width:520px" alt="" />
   <img class="art" src="../../public/art3d/shield.png" style="right:560px;top:600px;width:200px" alt="" />
   <img class="art" src="../../public/art3d/coins.png" style="right:90px;top:640px;width:210px" alt="" />
@@ -226,7 +226,7 @@
       <table style="margin-top:44px">
         <tr><td><b>Noise</b></td><td>Measures the noise floor; asks to move closer; types for you after two misses</td></tr>
         <tr><td><b>Accents</b></td><td>Vocabulary hints: PhonePe, @ybl, hazaar, lakh, UTR, KYC</td></tr>
-        <tr><td><b>11 languages</b></td><td>Hindi, English, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi and Odia; Hinglish mixing; digits in every Indian script</td></tr>
+        <tr><td><b>13 languages</b></td><td>Hindi, English, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia, Urdu and Assamese; Hinglish mixing; digits in every Indian script</td></tr>
         <tr><td><b>Mishearing</b></td><td>No fact saved until confirmed; the speaker’s own digits win</td></tr>
         <tr><td><b>No key or outage</b></td><td>Browser speech and rule-based extraction keep the flow working</td></tr>
       </table>
@@ -247,6 +247,38 @@
   <span class="num rel">07</span>
 </section>
 
+<!-- 7b · Benchmark -->
+<section class="slide">
+  <p class="eyebrow">Measured, not claimed</p>
+  <h2 style="margin-top:18px;font-size:68px;max-width:1500px">97% of facts read correctly, with no AI key at all.</h2>
+  <div class="grid2" style="margin-top:44px;gap:48px">
+    <div class="card" style="padding:12px 0">
+      <table>
+        <tr><th style="padding-left:36px">Field</th><th>Correct</th><th>Accuracy</th></tr>
+        <tr><td style="padding-left:36px"><b>Amount</b></td><td>43 / 44</td><td><b>98%</b></td></tr>
+        <tr><td style="padding-left:36px"><b>Payment app</b></td><td>28 / 28</td><td><b>100%</b></td></tr>
+        <tr><td style="padding-left:36px"><b>Where it started</b></td><td>25 / 26</td><td><b>96%</b></td></tr>
+        <tr><td style="padding-left:36px"><b>UPI ID or number</b></td><td>6 / 6</td><td><b>100%</b></td></tr>
+        <tr><td style="padding-left:36px"><b>Date</b></td><td>15 / 15</td><td><b>100%</b></td></tr>
+        <tr><td style="padding-left:36px;border:0"><b>Scam type</b></td><td style="border:0">32 / 35</td><td style="border:0"><b>91%</b></td></tr>
+      </table>
+    </div>
+    <div>
+      <table>
+        <tr><th>Group</th><th>Sentences</th><th>Accuracy</th></tr>
+        <tr><td><b>Hinglish</b></td><td>15</td><td><b>100%</b></td></tr>
+        <tr><td><b>English</b></td><td>10</td><td><b>97%</b></td></tr>
+        <tr><td><b>Hindi (Devanagari)</b></td><td>8</td><td><b>96%</b></td></tr>
+        <tr><td><b>Regional scripts</b></td><td>9</td><td><b>88%</b></td></tr>
+        <tr><td style="border:0"><b>Speech-to-text style</b></td><td style="border:0">7</td><td style="border:0"><b>100%</b></td></tr>
+      </table>
+      <p style="margin-top:28px;font-size:23px">149 of 154 labelled fields, measured on the rule-based extractor that runs even when the AI is down. Sentences and labels were written by us, so this is a regression check, not an independent test. The 5 misses are published with the code; with a key, the model and the spoken confirmation catch the rest.</p>
+      <p class="mono" style="margin-top:18px;font-size:22px;color:var(--ink)">npm run bench → bench/results.md</p>
+    </div>
+  </div>
+  <span class="num">08</span>
+</section>
+
 <!-- 8 · Product walkthrough -->
 <section class="slide">
   <p class="eyebrow">The working prototype</p>
@@ -256,7 +288,7 @@
     <div><img class="shot" src="img/review.jpg" style="width:100%" alt="Review step with AI-drafted complaint and fixed legal sections" /><h3 style="margin-top:26px">Complaint, drafted</h3><p style="margin-top:8px;font-size:24px">Written only from confirmed facts. BNS and IT Act sections from a fixed table, never the model.</p></div>
     <div><img class="shot" src="img/track.jpg" style="width:100%" alt="Track page with registered stamp and recovery timeline" /><h3 style="margin-top:26px">Registered and tracked</h3><p style="margin-top:8px;font-size:24px">Reference read aloud digit by digit. Bank hold and tracing shown as a timeline (simulated).</p></div>
   </div>
-  <span class="num">08</span>
+  <span class="num">09</span>
 </section>
 
 <!-- 8b · Beyond the report -->
@@ -275,7 +307,7 @@
       <p style="margin-top:8px;font-size:24px">The exact words for the 1930 call, a hold request for your bank with the UTR, a printable complaint, and a hash-chained evidence log that anyone can verify.</p>
     </div>
   </div>
-  <span class="num rel">09</span>
+  <span class="num rel">10</span>
 </section>
 
 <!-- 8c · Cyber Cell Desk -->
@@ -288,13 +320,13 @@
         <li><b style="color:var(--ink)">Golden-hour priority.</b> Minutes since the money left, amount, repeat UPI IDs and completeness give each case a score out of 100.</li>
         <li><b style="color:var(--ink)">Ready for action.</b> Amount, recipient, UTR, time and a fingerprinted screenshot, checked before an officer opens it.</li>
         <li><b style="color:var(--ink)">One account, many victims.</b> Reports against the same UPI ID are linked into one stronger case.</li>
-        <li><b style="color:var(--ink)">Any language in, one format out.</b> A Tamil or Bengali report reaches the desk as a structured case.</li>
+        <li><b style="color:var(--ink)">Any language in, one format out.</b> A Tamil, Bengali or Urdu report reaches the desk as a structured case.</li>
       </ul>
       <p style="margin-top:28px;font-size:20px">The queue and actions are simulated in the prototype.</p>
     </div>
     <img class="shot" src="img/desk.jpg" style="width:100%" alt="Cyber Cell Desk with an urgency-sorted queue and a critical digital-arrest case" />
   </div>
-  <span class="num">10</span>
+  <span class="num">11</span>
 </section>
 
 <!-- 9 · Moat -->
@@ -311,7 +343,7 @@
     </div>
     <img class="shot" src="img/radar.jpg" style="width:820px" alt="Scam Radar showing rahul.k@ybl reported many times" />
   </div>
-  <span class="num rel">11</span>
+  <span class="num rel">12</span>
 </section>
 
 <!-- 10 · Users -->
@@ -336,7 +368,7 @@
     </div>
   </div>
   <p style="margin-top:52px">Illustrative persona: a 58-year-old in Patna who lost ₹18,000 to a “part-time job” on Telegram, speaking Hinglish, with a son who lives in another city.</p>
-  <span class="num">12</span>
+  <span class="num">13</span>
 </section>
 
 <!-- 11 · Dependencies -->
@@ -358,7 +390,7 @@
     <div><h3>12-second timeouts</h3><p style="font-size:24px;margin-top:6px">On every model call, with per-visitor rate limits on the public demo</p></div>
     <div><h3>Nothing stored on a server</h3><p style="font-size:24px;margin-top:6px">Audio is discarded after transcription; drafts stay on the citizen’s device</p></div>
   </div>
-  <span class="num rel">13</span>
+  <span class="num rel">14</span>
 </section>
 
 <!-- 12 · Launch plan -->
@@ -400,7 +432,7 @@
     <span class="chip" style="background:var(--paper2)">90%+ with UTR and UPI ID</span>
     <span class="chip" style="background:var(--paper2)">Half of reports by voice in an Indian language</span>
   </div>
-  <span class="num">14</span>
+  <span class="num">15</span>
 </section>
 
 <!-- 13 · Model & risk -->
@@ -423,7 +455,7 @@
       <p style="margin-top:18px;font-size:25px">Holding funds needs an official handoff to the national portal or a bank’s fraud desk. The pilot depends on a government or bank partner.</p>
     </div>
   </div>
-  <span class="num rel">15</span>
+  <span class="num rel">16</span>
 </section>
 
 <!-- 14 · Built -->
@@ -431,9 +463,9 @@
   <p class="eyebrow">Built in this hackathon</p>
   <h2 style="margin-top:22px">A working, tested prototype that runs anywhere.</h2>
   <div class="grid4" style="margin-top:60px">
-    <div class="card" style="padding:40px"><div style="font-size:72px;font-weight:900">45</div><p style="font-size:24px">unit tests: numbers, extraction, intents, redaction, legal table, radar, priority, scam check, evidence chain</p></div>
+    <div class="card" style="padding:40px"><div style="font-size:72px;font-weight:900">47</div><p style="font-size:24px">unit tests, plus a 49-sentence extraction benchmark you can rerun with npm run bench</p></div>
     <div class="card" style="padding:40px"><div style="font-size:72px;font-weight:900">1</div><p style="font-size:24px">command: <span class="mono">docker compose up</span>, with no keys needed to start</p></div>
-    <div class="card" style="padding:40px"><div style="font-size:72px;font-weight:900">11</div><p style="font-size:24px">speaking languages, with read-back in the same language; full interface in English and Hindi</p></div>
+    <div class="card" style="padding:40px"><div style="font-size:72px;font-weight:900">13</div><p style="font-size:24px">speaking languages, with read-back in the same language; full interface in English and Hindi</p></div>
     <div class="card" style="padding:40px"><div style="font-size:72px;font-weight:900">0</div><p style="font-size:24px">citizen data stored on the server; OTPs and Aadhaar numbers redacted</p></div>
   </div>
   <div class="grid3" style="margin-top:48px">
@@ -441,7 +473,7 @@
     <div><h3>Works in the prototype</h3><p style="margin-top:10px;font-size:25px">Voice intake, read-back, correction, extraction, proof check, drafting, Playbook, Scam Radar checks.</p></div>
     <div><h3>Simulated, and labelled</h3><p style="margin-top:10px;font-size:25px">Registration, bank hold, tracing, officer assignment, DigiLocker, and the existing radar data.</p></div>
   </div>
-  <span class="num">16</span>
+  <span class="num">17</span>
 </section>
 
 <!-- 15 · Close -->

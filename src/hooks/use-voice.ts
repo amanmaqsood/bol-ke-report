@@ -66,9 +66,12 @@ export function useVoice({ lang, ai, voiceOn }: { lang: VoiceLang; ai: boolean |
 
   /** Opens the mic and measures loudness. Calls back on silence or limits. */
   const meter = useCallback(async (onEnd: (why: "silence" | "limit" | "nospeech" | "noisy") => void) => {
-    const stream = await navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-    });
+    const saved = typeof localStorage !== "undefined" ? localStorage.getItem("bkr.mic") : null;
+    const base = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+    const stream = await navigator.mediaDevices
+      .getUserMedia({ audio: saved ? { ...base, deviceId: { exact: saved } } : base })
+      // A saved microphone that was unplugged falls back to the default one.
+      .catch(() => navigator.mediaDevices.getUserMedia({ audio: base }));
     const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     const ctx = new Ctx();
     const src = ctx.createMediaStreamSource(stream);

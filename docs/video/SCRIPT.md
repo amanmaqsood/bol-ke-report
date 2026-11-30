@@ -21,14 +21,14 @@ The teleprompter has the same 11 scenes with exactly what to click and say. Shor
 |---|---|---|---|
 | 1 · 0:00 | Home | Let the phone animation play | "Last year, Indians filed nineteen lakh financial fraud complaints…" |
 | 2 · 0:14 | Home | Scroll to "What happens after you speak" | "That form asks a frightened person… By then, the money has moved." |
-| 3 · 0:30 | Home | Hover "Tap and speak" | "This is Bol Ke Report. You report fraud by speaking, in Hindi, English, or eleven Indian languages." |
+| 3 · 0:30 | Home | Hover "Tap and speak" | "This is Bol Ke Report. You report fraud by speaking, in thirteen Indian languages." |
 | 4 · 0:38 | Report → Story | Click Tap and speak, then the big mic | To the app: *"Telegram pe job ke liye atharah hazaar PhonePe se bhej diye aaj subah, rahul dot k at the rate ybl ko."* |
 | 5 · 0:55 | Report → Check | Let it read back; it listens by itself | "It pulled out the amount…" To the app: *"Nahi, atharah hazaar nahi, aath hazaar."* then *"Haan."* |
 | 6 · 1:20 | Report → Proof | Use the sample receipt → click ₹18,000 → Continue | "One screenshot. It reads the UTR, fingerprints the image… notices the amount doesn't match." |
 | 7 · 1:38 | Report → Send | Click "Or say haan, bhejo" | "Written only from facts I confirmed… already in fourteen other reports." To the app: *"Haan, bhejo."* |
 | 8 · 1:58 | Track | Scroll to the action kit, click Verify chain | "Registered… the exact words for the 1930 call, a letter for my bank, and a tamper-proof evidence chain." |
 | 9 · 2:15 | Scam Radar | Click the mic next to the search box | To the app: *"rahul dot k at the rate ybl"* "Before you pay, ask. My report now warns the next person." |
-| 10 · 2:28 | Footer → Cyber Cell Desk | Point at "your report" | "It listens in eleven Indian languages. And on the other side, a cyber cell desk…" |
+| 10 · 2:28 | Footer → Cyber Cell Desk | Point at "your report" | "It listens in thirteen Indian languages. And on the other side, a cyber cell desk…" |
 | 11 · 2:42 | Home (bottom) | Scroll to the dark banner | "We'll start with one district cyber cell… Ek vaakya kaafi hai. One sentence is enough." |
 
 ## Editing (15 minutes)

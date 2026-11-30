@@ -9,6 +9,8 @@ export interface VoiceLanguage {
   bcp47: string;
   /** "Tell us what happened" in that language, for the home page. */
   hello: string;
+  /** Written right to left. */
+  rtl?: boolean;
 }
 
 export const VOICE_LANGS: VoiceLanguage[] = [
@@ -23,6 +25,8 @@ export const VOICE_LANGS: VoiceLanguage[] = [
   { code: "ml", native: "മലയാളം", english: "Malayalam", bcp47: "ml-IN", hello: "എന്താണ് സംഭവിച്ചത് എന്ന് പറയൂ" },
   { code: "pa", native: "ਪੰਜਾਬੀ", english: "Punjabi", bcp47: "pa-IN", hello: "ਦੱਸੋ ਕੀ ਹੋਇਆ" },
   { code: "or", native: "ଓଡ଼ିଆ", english: "Odia", bcp47: "or-IN", hello: "କ'ଣ ହେଲା କୁହନ୍ତୁ" },
+  { code: "ur", native: "اردو", english: "Urdu", bcp47: "ur-IN", hello: "بتائیے کیا ہوا", rtl: true },
+  { code: "as", native: "অসমীয়া", english: "Assamese", bcp47: "as-IN", hello: "কি হ'ল কওক" },
 ];
 
 export const VOICE_CODES = VOICE_LANGS.map((l) => l.code);

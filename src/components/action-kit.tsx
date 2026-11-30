@@ -5,6 +5,7 @@ import { Check, Copy, Download, Link2, Mail, MessageCircle, Phone, ShieldCheck, 
 import { useApp } from "./app-provider";
 import { Button, Card, Pill, cn } from "./ui";
 import { Reveal } from "./motion";
+import { FamilyAlert } from "./family-alert";
 import type { useVoice } from "@/hooks/use-voice";
 import { bankLetter, callScript, shareText } from "@/lib/actions";
 import { verifyLog } from "@/lib/evidence";
@@ -123,6 +124,17 @@ export function ActionKit({ report, voice }: { report: Report; voice: ReturnType
           </Card>
         </Reveal>
       </div>
+
+      <Reveal>
+        <FamilyAlert
+          className="mt-5"
+          title={{ en: "Step 3 · Tell a family member", hi: "कदम 3 · परिवार में किसी को बताइए" }}
+          message={{
+            en: `I lost ${report.facts.amount !== undefined ? formatINR(report.facts.amount) : "money"} to an online fraud and reported it (ref ${report.ref}). I'm calling 1930. Please call me.`,
+            hi: `मेरे ${report.facts.amount !== undefined ? formatINR(report.facts.amount) : "पैसे"} ऑनलाइन धोखे में गए हैं, मैंने शिकायत कर दी है (संदर्भ ${report.ref})। मैं 1930 पर कॉल कर रहा/रही हूँ। कृपया मुझे कॉल करें।`,
+          }}
+        />
+      </Reveal>
 
       {report.log && (
         <Reveal>

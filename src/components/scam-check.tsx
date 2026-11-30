@@ -6,6 +6,7 @@ import { AlertOctagon, ArrowRight, CircleHelp, Loader2, MessageSquareWarning, Sh
 import { useApp } from "./app-provider";
 import { Button, Card, Pill, cn } from "./ui";
 import { LanguagePicker } from "./language-picker";
+import { FamilyAlert } from "./family-alert";
 import { LiveWave, VoiceRibbons } from "./motion";
 import { VoiceOrb } from "./voice-orb";
 import { useVoice } from "@/hooks/use-voice";
@@ -192,6 +193,15 @@ export function ScamCheck() {
                   </ol>
                   <p className="mt-4 border-t border-[#cdebd8] pt-3 font-semibold">{play.truth[lang]}</p>
                 </Card>
+              )}
+              {res.verdict !== "no_pattern" && (
+                <FamilyAlert
+                  title={{ en: "Alert your family now", hi: "अभी परिवार को बताइए" }}
+                  message={{
+                    en: `I think someone is trying to scam me${res.type ? ` (${SCAM_LABEL[res.type].en.toLowerCase()})` : ""}. Please call me now. Don't let me pay anyone until we talk.`,
+                    hi: `मुझे लगता है कोई मेरे साथ धोखा करने की कोशिश कर रहा है${res.type ? ` (${SCAM_LABEL[res.type].hi})` : ""}। कृपया मुझे अभी कॉल करें। बात होने तक मुझे किसी को पैसे मत भेजने देना।`,
+                  }}
+                />
               )}
               <Card className="p-6">
                 <p className="font-semibold">{hi ? "पैसे पहले ही चले गए?" : "Already sent money?"}</p>

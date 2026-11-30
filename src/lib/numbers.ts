@@ -51,11 +51,11 @@ const FRACTIONS: Record<string, number> = {
 const SAADE = new Set(["saade", "sadhe", "saadhe", "साढ़े", "साढे"]);
 
 /** First code point of the digit zero in each Indian script. */
-const ZEROS = [0x0966, 0x09e6, 0x0a66, 0x0ae6, 0x0b66, 0x0be6, 0x0c66, 0x0ce6, 0x0d66];
+const ZEROS = [0x0660, 0x06f0, 0x0966, 0x09e6, 0x0a66, 0x0ae6, 0x0b66, 0x0be6, 0x0c66, 0x0ce6, 0x0d66];
 
-/** Turns Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada and Malayalam digits into 0-9. */
+/** Turns Arabic-Indic (Urdu), Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada and Malayalam digits into 0-9. */
 export function toAsciiDigits(text: string): string {
-  return text.replace(/[\u0966-\u096F\u09E6-\u09EF\u0A66-\u0A6F\u0AE6-\u0AEF\u0B66-\u0B6F\u0BE6-\u0BEF\u0C66-\u0C6F\u0CE6-\u0CEF\u0D66-\u0D6F]/g, (d) => {
+  return text.replace(/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u09E6-\u09EF\u0A66-\u0A6F\u0AE6-\u0AEF\u0B66-\u0B6F\u0BE6-\u0BEF\u0C66-\u0C6F\u0CE6-\u0CEF\u0D66-\u0D6F]/g, (d) => {
     const c = d.charCodeAt(0);
     const zero = ZEROS.find((z) => c >= z && c <= z + 9);
     return zero === undefined ? (DEVANAGARI_DIGITS[d] ?? d) : String(c - zero);
