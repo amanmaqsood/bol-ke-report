@@ -15,56 +15,21 @@ Open the teleprompter: double-click `docs/video/teleprompter.html`. Space starts
 
 ## The script
 
-Lines in **bold** are what you say. Lines starting with SAY TO THE APP are spoken into the app's mic, not to the viewer.
+The teleprompter has the same 11 scenes with exactly what to click and say. Short version:
 
-### 0:00 – 0:14 · Hook
-SHOW: home page, the phone animation playing.
-**"Last year Indians filed nineteen lakh financial fraud complaints and reported losing over twenty-two thousand crore rupees. And that only counts the people who managed to finish the form."**
-
-### 0:14 – 0:30 · Problem
-SHOW: stay on home, slowly scroll to "What happens after you speak".
-**"That form asks a frightened person to pick a legal category and fill forty-seven fields, in English, before they can even say what happened. Most people just call a relative for help. By then the money has moved."**
-
-### 0:30 – 0:38 · Product
-SHOW: scroll back up, hover on "Tap and speak".
-**"This is Bol Ke Report. You report fraud by speaking, in Hindi, English or both."**
-
-### 0:38 – 1:20 · Live voice report
-SHOW: click **Tap and speak**, then press the big mic.
-SAY TO THE APP: *"Telegram pe job ke liye atharah hazaar PhonePe se bhej diye aaj subah, rahul dot k at the rate ybl ko."*
-(Wait. The facts appear and the app reads them back.)
-**"It pulled out the amount, the app, where it started, when, and the UPI ID, and it reads every fact back to me."**
-When it asks "Is this right?":
-SAY TO THE APP: *"Nahi, atharah hazaar nahi, aath hazaar."*
-**"I can correct it just by speaking."**
-(The amount changes to ₹8,000 and is read back.)
-SAY TO THE APP: *"Haan."*
-
-### 1:20 – 1:38 · Proof
-SHOW: click **Use the sample receipt**.
-**"One screenshot. It reads the UTR, fingerprints the image so it can't be altered, and it notices the amount doesn't match what I said."**
-SHOW: click **₹18,000** in the mismatch box, then **Continue**.
-
-### 1:38 – 2:02 · Review and send
-SHOW: the drafted complaint, then the legal sections and "What to do in the next hour".
-**"The complaint is written only from facts I confirmed. The legal sections come from a fixed table, never from the AI. And it tells me exactly what to do in the next hour."**
-SHOW: click **Or say "haan, bhejo"**.
-SAY TO THE APP: *"Haan, bhejo."*
-SHOW: the Track page, the REGISTERED stamp lands.
-**"Registered. It reads my reference number aloud. In this prototype, the bank and police steps are simulated and clearly labelled."**
-
-### 2:02 – 2:20 · Scam Radar
-SHOW: click **Scam Radar**, press the mic button.
-SAY TO THE APP: *"rahul dot k at the rate ybl"*
-**"Before you pay, ask. My report now warns the next person who is about to send money to the same ID."**
-
-### 2:20 – 2:38 · More languages, and the other side
-SHOW: home page, the "11 languages" line cycling; then open **Cyber Cell Desk** from the footer.
-**"It listens in eleven Indian languages and answers in the same one. And on the other side, a cyber cell desk sorts every report by how much time is left to stop the money, with the UTR, the evidence and repeat UPI IDs already linked."**
-
-### 2:38 – 2:52 · Close
-SHOW: the dark "Money left your account" banner at the bottom of the home page.
-**"We'll start with one district cyber cell, and grow through the people who already help victims: families, WhatsApp groups and bank staff. Bol Ke Report. Ek vaakya kaafi hai. One sentence is enough."**
+| Scene | Page | Do | Say |
+|---|---|---|---|
+| 1 · 0:00 | Home | Let the phone animation play | "Last year, Indians filed nineteen lakh financial fraud complaints…" |
+| 2 · 0:14 | Home | Scroll to "What happens after you speak" | "That form asks a frightened person… By then, the money has moved." |
+| 3 · 0:30 | Home | Hover "Tap and speak" | "This is Bol Ke Report. You report fraud by speaking, in Hindi, English, or eleven Indian languages." |
+| 4 · 0:38 | Report → Story | Click Tap and speak, then the big mic | To the app: *"Telegram pe job ke liye atharah hazaar PhonePe se bhej diye aaj subah, rahul dot k at the rate ybl ko."* |
+| 5 · 0:55 | Report → Check | Let it read back; it listens by itself | "It pulled out the amount…" To the app: *"Nahi, atharah hazaar nahi, aath hazaar."* then *"Haan."* |
+| 6 · 1:20 | Report → Proof | Use the sample receipt → click ₹18,000 → Continue | "One screenshot. It reads the UTR, fingerprints the image… notices the amount doesn't match." |
+| 7 · 1:38 | Report → Send | Click "Or say haan, bhejo" | "Written only from facts I confirmed… already in fourteen other reports." To the app: *"Haan, bhejo."* |
+| 8 · 1:58 | Track | Scroll to the action kit, click Verify chain | "Registered… the exact words for the 1930 call, a letter for my bank, and a tamper-proof evidence chain." |
+| 9 · 2:15 | Scam Radar | Click the mic next to the search box | To the app: *"rahul dot k at the rate ybl"* "Before you pay, ask. My report now warns the next person." |
+| 10 · 2:28 | Footer → Cyber Cell Desk | Point at "your report" | "It listens in eleven Indian languages. And on the other side, a cyber cell desk…" |
+| 11 · 2:42 | Home (bottom) | Scroll to the dark banner | "We'll start with one district cyber cell… Ek vaakya kaafi hai. One sentence is enough." |
 
 ## Editing (15 minutes)
 

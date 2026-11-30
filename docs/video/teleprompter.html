@@ -4,107 +4,215 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Bol Ke Report · Teleprompter</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800;900&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet" />
 <style>
-  :root { --size: 54px; --speed: 1; }
-  * { box-sizing: border-box; margin: 0; }
+  :root { --size: 56px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: #0b1220; color: #f8f5ee; font-family: "Geist", system-ui, sans-serif; height: 100%; overflow: hidden; }
-  #stage { height: 100%; overflow: hidden; position: relative; }
-  #scroll { padding: 46vh 12vw 70vh; transition: transform .1s linear; }
+  #scroll { padding: 40vh 10vw 80vh; will-change: transform; }
   .mirror #scroll { transform: scaleX(-1); }
-  .block { margin-bottom: 1.4em; }
-  .time { font-family: "Geist Mono", monospace; font-size: calc(var(--size) * .36); color: #ffb066; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .4em; }
-  .show { font-size: calc(var(--size) * .42); color: #8fa3c7; margin: .2em 0 .5em; }
-  .show::before { content: "SHOW  "; color: #7c5cf0; font-weight: 700; letter-spacing: .1em; }
-  .say { font-size: var(--size); font-weight: 600; line-height: 1.32; color: #fff; }
-  .app { font-size: calc(var(--size) * .78); font-weight: 700; line-height: 1.3; color: #ffb066; background: rgba(247,130,27,.10); border-left: 6px solid #f7821b; padding: .35em .6em; border-radius: 10px; margin: .4em 0; }
-  .app::before { content: "SAY TO THE APP  "; display: block; font-size: .38em; letter-spacing: .14em; color: #f7a35c; font-weight: 600; }
-  .wait { font-size: calc(var(--size) * .4); color: #6ee7a0; margin: .3em 0; }
-  .wait::before { content: "◷ "; }
-  #guide { position: fixed; left: 0; right: 0; top: 44vh; height: 3px; background: linear-gradient(90deg, transparent, #f7821b 20%, #22c55e 80%, transparent); opacity: .65; pointer-events: none; }
-  #guide::before, #guide::after { content: "▶"; position: absolute; top: -14px; color: #f7821b; font-size: 22px; left: 3vw; }
-  #guide::after { content: "◀"; left: auto; right: 3vw; }
-  #hud { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; background: rgba(15,23,41,.85); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(10px); padding: 10px 14px; border-radius: 999px; font-size: 15px; color: #cbd5e1; }
-  #hud button { background: rgba(255,255,255,.08); color: #fff; border: 0; border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+
+  /* Setup screen */
+  .setup { border: 2px solid #334155; border-radius: 28px; padding: 1.1em 1.3em; margin-bottom: 3em; font-size: calc(var(--size) * .5); line-height: 1.5; }
+  .setup h2 { font-size: 1.5em; color: #ffb066; margin-bottom: .4em; }
+  .setup li { margin: .35em 0 .35em 1.1em; color: #e2e8f0; }
+  .setup b { color: #fff; }
+
+  /* Scene */
+  .scene { margin-bottom: 2.6em; padding-top: .6em; border-top: 2px dashed #263247; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; margin-bottom: .6em; font-size: calc(var(--size) * .42); }
+  .tag { border-radius: 999px; padding: .2em .8em; font-weight: 800; letter-spacing: .06em; }
+  .tag.scene-no { background: #f7821b; color: #0b1220; }
+  .tag.time { background: #1e293b; color: #ffb066; font-family: "Geist Mono", monospace; }
+  .tag.page { background: #7c5cf0; color: #fff; }
+  .do { list-style: none; margin: .4em 0 .7em; font-size: calc(var(--size) * .46); color: #93c5fd; }
+  .do li { margin: .25em 0; padding-left: 1.6em; position: relative; line-height: 1.35; }
+  .do li::before { content: "▶"; position: absolute; left: 0; color: #60a5fa; font-size: .8em; top: .15em; }
+  .do b { color: #fff; background: rgba(96,165,250,.18); border-radius: 8px; padding: 0 .3em; }
+  .label { display: block; font-size: calc(var(--size) * .32); letter-spacing: .16em; font-weight: 800; margin: .9em 0 .25em; }
+  .label.you { color: #e2e8f0; }
+  .say { font-size: var(--size); font-weight: 800; line-height: 1.3; color: #fff; margin-bottom: .35em; }
+  .app { font-size: calc(var(--size) * .82); font-weight: 800; line-height: 1.3; color: #0b1220; background: #ffb066; padding: .35em .6em; border-radius: 16px; margin: .2em 0 .5em; }
+  .label.app-l { color: #ffb066; }
+  .wait { font-size: calc(var(--size) * .44); color: #6ee7a0; margin: .3em 0 .5em; font-weight: 600; }
+  .wait::before { content: "⏳  "; }
+  .tip { font-size: calc(var(--size) * .38); color: #94a3b8; margin: .3em 0; font-style: italic; }
+  .tip::before { content: "If it doesn’t: "; font-weight: 700; color: #cbd5e1; font-style: normal; }
+
+  /* Guide + chrome */
+  #guide { position: fixed; left: 0; right: 0; top: 38vh; height: 3px; background: linear-gradient(90deg, transparent, #f7821b 15%, #22c55e 85%, transparent); opacity: .7; pointer-events: none; }
+  .fade-top, .fade-bottom { position: fixed; left: 0; right: 0; pointer-events: none; }
+  .fade-top { top: 0; height: 18vh; background: linear-gradient(#0b1220 55%, transparent); }
+  .fade-bottom { bottom: 0; height: 26vh; background: linear-gradient(transparent, #0b1220 70%); }
+  #now { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; background: rgba(15,23,41,.92); border: 1px solid rgba(255,255,255,.14); padding: 10px 18px; border-radius: 999px; font-size: 20px; font-weight: 700; white-space: nowrap; z-index: 5; }
+  #now .s { color: #f7821b; } #now .p { color: #c4b5fd; } #now .t { color: #ffb066; font-family: "Geist Mono", monospace; }
+  #hud { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; background: rgba(15,23,41,.92); border: 1px solid rgba(255,255,255,.12); padding: 10px 14px; border-radius: 999px; font-size: 15px; color: #cbd5e1; z-index: 5; }
+  #hud button { background: rgba(255,255,255,.08); color: #fff; border: 0; border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 700; cursor: pointer; }
   #hud button.primary { background: linear-gradient(#ff9a3d, #ea6c06); }
-  #clock { font-family: "Geist Mono", monospace; color: #ffb066; min-width: 64px; text-align: center; }
-  .fade-top, .fade-bottom { position: fixed; left: 0; right: 0; height: 22vh; pointer-events: none; }
-  .fade-top { top: 0; background: linear-gradient(#0b1220, transparent); }
-  .fade-bottom { bottom: 0; background: linear-gradient(transparent, #0b1220); }
-  #hint { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); font-size: 14px; color: #64748b; }
+  #clock { font-family: "Geist Mono", monospace; color: #ffb066; min-width: 60px; text-align: center; font-weight: 600; }
+  #keys { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); font-size: 13px; color: #64748b; z-index: 5; }
 </style>
 </head>
 <body>
-<div id="stage">
-  <div id="scroll">
+<div id="now"><span class="s">SETUP</span><span>·</span><span class="p">Before you hit record</span></div>
+<div id="scroll">
 
-    <div class="block"><div class="time">0:00 · Hook</div><div class="show">Home page, phone animation playing</div>
-      <p class="say">Last year Indians filed nineteen lakh financial fraud complaints and reported losing over twenty-two thousand crore rupees.</p>
-      <p class="say">And that only counts the people who managed to finish the form.</p></div>
+  <div class="setup" data-scene="SETUP" data-page="Before you hit record" data-time="">
+    <h2>Before you hit record</h2>
+    <ol>
+      <li>Open <b>bol-ke-report.vercel.app</b> in <b>Chrome</b>. Zoom to <b>110%</b> (Cmd and +).</li>
+      <li>Top right: language <b>English</b>, speaker icon <b>ON</b> (so judges hear the app talk).</li>
+      <li>Allow the microphone once: click <b>Tap and speak</b>, press the mic, allow, then go back to the home page.</li>
+      <li>Clear old demo data: right-click → Inspect → Console → type <b>localStorage.clear()</b> → Enter → reload.</li>
+      <li>Wear earphones with a mic. Quiet room. Phone on silent.</li>
+      <li>QuickTime → File → <b>New Screen Recording</b> → Options → Microphone: your mic → record the browser window.</li>
+      <li>Put this teleprompter on a second screen, or beside the browser. Press <b>Space</b> to start scrolling.</li>
+      <li>Speak slowly. AI pauses are fine; you will cut them out later.</li>
+    </ol>
+  </div>
 
-    <div class="block"><div class="time">0:14 · Problem</div><div class="show">Slowly scroll to “What happens after you speak”</div>
-      <p class="say">That form asks a frightened person to pick a legal category and fill forty-seven fields, in English, before they can even say what happened.</p>
-      <p class="say">Most people just call a relative for help. By then the money has moved.</p></div>
+  <div class="scene" data-scene="SCENE 1" data-page="Home page" data-time="0:00">
+    <div class="head"><span class="tag scene-no">SCENE 1</span><span class="tag time">0:00 – 0:14</span><span class="tag page">PAGE: Home</span></div>
+    <ul class="do"><li>Stay on the home page. Let the phone animation play.</li></ul>
+    <span class="label you">YOU SAY</span>
+    <p class="say">Last year, Indians filed nineteen lakh financial fraud complaints, and reported losing over twenty-two thousand crore rupees.</p>
+    <p class="say">And that only counts the people who managed to finish the form.</p>
+  </div>
 
-    <div class="block"><div class="time">0:30 · Product</div><div class="show">Scroll up, hover on “Tap and speak”</div>
-      <p class="say">This is Bol Ke Report. You report fraud by speaking, in Hindi, English or both.</p></div>
+  <div class="scene" data-scene="SCENE 2" data-page="Home page" data-time="0:14">
+    <div class="head"><span class="tag scene-no">SCENE 2</span><span class="tag time">0:14 – 0:30</span><span class="tag page">PAGE: Home</span></div>
+    <ul class="do"><li>Slowly scroll down to <b>What happens after you speak</b>.</li></ul>
+    <span class="label you">YOU SAY</span>
+    <p class="say">That form asks a frightened person to pick a legal category and fill forty-seven fields, in English, before they can even say what happened.</p>
+    <p class="say">Most people just call a relative for help. By then, the money has moved.</p>
+  </div>
 
-    <div class="block"><div class="time">0:38 · Live voice report</div><div class="show">Click “Tap and speak”, then press the big mic</div>
-      <p class="app">Telegram pe job ke liye atharah hazaar PhonePe se bhej diye aaj subah, rahul dot k at the rate ybl ko.</p>
-      <p class="wait">Wait for the facts and the read-back</p>
-      <p class="say">It pulled out the amount, the app, where it started, when, and the UPI ID, and it reads every fact back to me.</p>
-      <p class="wait">When it asks “Is this right?”</p>
-      <p class="app">Nahi, atharah hazaar nahi, aath hazaar.</p>
-      <p class="say">I can correct it just by speaking.</p>
-      <p class="wait">Amount changes to ₹8,000</p>
-      <p class="app">Haan.</p></div>
+  <div class="scene" data-scene="SCENE 3" data-page="Home page" data-time="0:30">
+    <div class="head"><span class="tag scene-no">SCENE 3</span><span class="tag time">0:30 – 0:38</span><span class="tag page">PAGE: Home</span></div>
+    <ul class="do"><li>Scroll back to the top. Move the mouse over <b>Tap and speak</b>.</li></ul>
+    <span class="label you">YOU SAY</span>
+    <p class="say">This is Bol Ke Report. You report fraud by speaking, in Hindi, English, or eleven Indian languages.</p>
+  </div>
 
-    <div class="block"><div class="time">1:20 · Proof</div><div class="show">Click “Use the sample receipt”</div>
-      <p class="say">One screenshot. It reads the UTR, fingerprints the image so it can’t be altered, and it notices the amount doesn’t match what I said.</p>
-      <div class="show">Click ₹18,000 in the mismatch box, then Continue</div></div>
+  <div class="scene" data-scene="SCENE 4" data-page="Report · Step 1 Story" data-time="0:38">
+    <div class="head"><span class="tag scene-no">SCENE 4</span><span class="tag time">0:38 – 0:55</span><span class="tag page">PAGE: Report → Story</span></div>
+    <ul class="do">
+      <li>Click <b>Tap and speak</b>.</li>
+      <li>On the next page, click the big orange <b>mic</b>. It says “Namaste…”, then starts listening.</li>
+    </ul>
+    <span class="label app-l">SPEAK INTO THE APP</span>
+    <p class="app">Telegram pe job ke liye atharah hazaar PhonePe se bhej diye aaj subah, rahul dot k at the rate ybl ko.</p>
+    <p class="wait">Stop talking. It stops by itself after 2 seconds of silence, then shows the facts.</p>
+    <p class="tip">click the mic again to stop it.</p>
+  </div>
 
-    <div class="block"><div class="time">1:38 · Review and send</div><div class="show">Complaint, legal sections, “next hour” steps</div>
-      <p class="say">The complaint is written only from facts I confirmed. The legal sections come from a fixed table, never from the AI.</p>
-      <p class="say">And it tells me exactly what to do in the next hour.</p>
-      <div class="show">Click “Or say haan, bhejo”</div>
-      <p class="app">Haan, bhejo.</p>
-      <p class="wait">REGISTERED stamp lands</p>
-      <p class="say">Registered. It reads my reference number aloud. In this prototype, the bank and police steps are simulated and clearly labelled.</p></div>
+  <div class="scene" data-scene="SCENE 5" data-page="Report · Step 2 Check" data-time="0:55">
+    <div class="head"><span class="tag scene-no">SCENE 5</span><span class="tag time">0:55 – 1:20</span><span class="tag page">PAGE: Report → Check</span></div>
+    <p class="wait">The app reads each fact aloud while its card lights up. Let it finish.</p>
+    <span class="label you">YOU SAY (over the read-back)</span>
+    <p class="say">It pulled out the amount, the app, where it started, when, and the UPI ID, and it reads every fact back to me.</p>
+    <ul class="do"><li>When it asks <b>“Is this right?”</b>, the mic starts listening by itself.</li></ul>
+    <span class="label app-l">SPEAK INTO THE APP</span>
+    <p class="app">Nahi, atharah hazaar nahi, aath hazaar.</p>
+    <span class="label you">YOU SAY</span>
+    <p class="say">I can correct it just by speaking.</p>
+    <p class="wait">The amount card changes to ₹8,000 and is read back. It asks again.</p>
+    <span class="label app-l">SPEAK INTO THE APP</span>
+    <p class="app">Haan.</p>
+    <p class="tip">click the small orange mic, or click “Yes, that’s right”.</p>
+  </div>
 
-    <div class="block"><div class="time">2:02 · Scam Radar</div><div class="show">Click Scam Radar, press the mic</div>
-      <p class="app">rahul dot k at the rate ybl</p>
-      <p class="say">Before you pay, ask. My report now warns the next person who is about to send money to the same ID.</p></div>
+  <div class="scene" data-scene="SCENE 6" data-page="Report · Step 3 Proof" data-time="1:20">
+    <div class="head"><span class="tag scene-no">SCENE 6</span><span class="tag time">1:20 – 1:38</span><span class="tag page">PAGE: Report → Proof</span></div>
+    <ul class="do"><li>Click <b>Use the sample receipt</b>.</li></ul>
+    <span class="label you">YOU SAY</span>
+    <p class="say">One screenshot. It reads the UTR, fingerprints the image so it can’t be altered, and it notices the amount doesn’t match what I said.</p>
+    <ul class="do">
+      <li>In the orange box, click <b>₹18,000</b>.</li>
+      <li>Click <b>Continue</b>.</li>
+    </ul>
+  </div>
 
-    <div class="block"><div class="time">2:20 · Languages + the other side</div><div class="show">Home “11 languages” line, then footer → Cyber Cell Desk</div>
-      <p class="say">It listens in eleven Indian languages and answers in the same one.</p>
-      <p class="say">And on the other side, a cyber cell desk sorts every report by how much time is left to stop the money, with the UTR, the evidence and repeat UPI IDs already linked.</p></div>
+  <div class="scene" data-scene="SCENE 7" data-page="Report · Step 4 Send" data-time="1:38">
+    <div class="head"><span class="tag scene-no">SCENE 7</span><span class="tag time">1:38 – 1:58</span><span class="tag page">PAGE: Report → Send</span></div>
+    <p class="wait">The complaint writes itself. A red box says this UPI ID is already in 14 other reports.</p>
+    <span class="label you">YOU SAY</span>
+    <p class="say">The complaint is written only from facts I confirmed. The legal sections come from a fixed table, never from the AI.</p>
+    <p class="say">And this UPI ID is already in fourteen other reports, so my case joins a cluster.</p>
+    <ul class="do"><li>Click <b>Or say “haan, bhejo”</b>.</li></ul>
+    <span class="label app-l">SPEAK INTO THE APP</span>
+    <p class="app">Haan, bhejo.</p>
+    <p class="tip">click the orange “Submit report” button.</p>
+  </div>
 
-    <div class="block"><div class="time">2:38 · Close</div><div class="show">Dark “Money left your account” banner</div>
-      <p class="say">We’ll start with one district cyber cell, and grow through the people who already help victims: families, WhatsApp groups and bank staff.</p>
-      <p class="say">Bol Ke Report. Ek vaakya kaafi hai. One sentence is enough.</p></div>
+  <div class="scene" data-scene="SCENE 8" data-page="Track page" data-time="1:58">
+    <div class="head"><span class="tag scene-no">SCENE 8</span><span class="tag time">1:58 – 2:15</span><span class="tag page">PAGE: Track</span></div>
+    <p class="wait">The green REGISTERED stamp lands and the app reads the reference number.</p>
+    <span class="label you">YOU SAY</span>
+    <p class="say">Registered. The bank and police steps are simulated in this prototype, but the next steps are real.</p>
+    <ul class="do"><li>Scroll down to <b>Do these in the next 15 minutes</b>. Click <b>Verify chain</b>.</li></ul>
+    <span class="label you">YOU SAY</span>
+    <p class="say">It gives me the exact words for the 1930 call, a letter for my bank, and a tamper-proof evidence chain.</p>
+  </div>
 
-    <div class="block"><div class="time">End · stop recording</div></div>
+  <div class="scene" data-scene="SCENE 9" data-page="Scam Radar" data-time="2:15">
+    <div class="head"><span class="tag scene-no">SCENE 9</span><span class="tag time">2:15 – 2:28</span><span class="tag page">PAGE: Scam Radar</span></div>
+    <ul class="do"><li>Top menu: click <b>Scam Radar</b>. Click the orange <b>mic</b> next to the search box.</li></ul>
+    <span class="label app-l">SPEAK INTO THE APP</span>
+    <p class="app">rahul dot k at the rate ybl</p>
+    <span class="label you">YOU SAY</span>
+    <p class="say">Before you pay, ask. My report now warns the next person.</p>
+  </div>
+
+  <div class="scene" data-scene="SCENE 10" data-page="Footer → Cyber Cell Desk" data-time="2:28">
+    <div class="head"><span class="tag scene-no">SCENE 10</span><span class="tag time">2:28 – 2:42</span><span class="tag page">PAGE: Cyber Cell Desk</span></div>
+    <ul class="do"><li>Scroll to the bottom of any page. In the footer, click <b>Cyber Cell Desk →</b>.</li><li>Point at the case marked <b>your report</b>.</li></ul>
+    <span class="label you">YOU SAY</span>
+    <p class="say">It listens in eleven Indian languages. And on the other side, a cyber cell desk sorts every report by how much time is left to stop the money, with the evidence already attached.</p>
+  </div>
+
+  <div class="scene" data-scene="SCENE 11" data-page="Home page" data-time="2:42">
+    <div class="head"><span class="tag scene-no">SCENE 11</span><span class="tag time">2:42 – 2:55</span><span class="tag page">PAGE: Home (bottom)</span></div>
+    <ul class="do"><li>Click the logo to go home. Scroll to the dark <b>“Money left your account”</b> banner at the bottom.</li></ul>
+    <span class="label you">YOU SAY</span>
+    <p class="say">We’ll start with one district cyber cell, and grow through the people who already help victims: families, WhatsApp groups and bank staff.</p>
+    <p class="say">Bol Ke Report. Ek vaakya kaafi hai. One sentence is enough.</p>
+  </div>
+
+  <div class="scene" data-scene="END" data-page="Stop recording" data-time="2:55">
+    <div class="head"><span class="tag scene-no">END</span><span class="tag page">Stop recording</span></div>
+    <ul class="do"><li>Stop QuickTime. Trim the silent AI pauses. Keep it under 3:00. Upload to YouTube as <b>Unlisted</b>.</li></ul>
   </div>
 </div>
 <div class="fade-top"></div><div class="fade-bottom"></div>
 <div id="guide"></div>
-<div id="hint">Space start/pause · ↑↓ speed · +/− text size · M mirror · R restart</div>
+<div id="keys">Space start/pause · ↑ ↓ speed · + − text size · ← → previous/next scene · M mirror · R restart</div>
 <div id="hud">
   <button id="play" class="primary">Start</button>
+  <button id="prev">◀ Scene</button><button id="next">Scene ▶</button>
   <button id="slower">−</button><span id="spd">1.0×</span><button id="faster">+</button>
   <button id="small">A−</button><button id="big">A+</button>
-  <button id="mirror">Mirror</button><button id="restart">Restart</button>
+  <button id="mirror">Mirror</button>
   <span id="clock">0:00</span>
 </div>
 <script>
   const scroll = document.getElementById("scroll");
-  let y = 0, speed = 1, playing = false, last = 0, elapsed = 0, size = 54;
-  const px = 38; // pixels per second at 1x, tuned for ~150 words a minute
-  function render() { scroll.style.transform = (document.body.classList.contains("mirror") ? "scaleX(-1) " : "") + `translateY(${-y}px)`; }
+  const blocks = [...document.querySelectorAll("[data-scene]")];
+  let y = 0, speed = 1, playing = false, last = 0, elapsed = 0, size = 56;
+  const px = 34;
+  const max = () => scroll.scrollHeight - innerHeight * 0.5;
+  function render() {
+    scroll.style.transform = (document.body.classList.contains("mirror") ? "scaleX(-1) " : "") + `translateY(${-y}px)`;
+    const line = innerHeight * 0.38;
+    let cur = blocks[0];
+    for (const b of blocks) if (b.getBoundingClientRect().top <= line + 40) cur = b;
+    const now = document.getElementById("now");
+    now.innerHTML = `<span class="s">${cur.dataset.scene}</span><span>·</span><span class="p">${cur.dataset.page}</span>` + (cur.dataset.time ? `<span class="t">${cur.dataset.time}</span>` : "");
+  }
   function tick(t) {
     if (playing) {
       const dt = last ? (t - last) / 1000 : 0;
-      y = Math.min(y + px * speed * dt, scroll.scrollHeight);
+      y = Math.min(y + px * speed * dt, max());
       elapsed += dt;
       const s = Math.floor(elapsed);
       document.getElementById("clock").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -114,27 +222,46 @@
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+  const jump = (dir) => {
+    const line = innerHeight * 0.38;
+    const tops = blocks.map((b) => b.getBoundingClientRect().top - line + y);
+    let idx;
+    if (dir > 0) {
+      idx = tops.findIndex((tp) => tp - 20 > y + 10);
+      if (idx === -1) idx = tops.length - 1;
+    } else {
+      idx = -1;
+      tops.forEach((tp, i) => { if (tp - 20 < y - 10) idx = i; });
+      idx = Math.max(0, idx);
+    }
+    y = Math.max(0, Math.min(max(), tops[idx] - 20));
+    render();
+  };
   const setSpeed = (v) => { speed = Math.max(0.3, Math.min(3, Math.round(v * 10) / 10)); document.getElementById("spd").textContent = speed.toFixed(1) + "×"; };
   const toggle = () => { playing = !playing; document.getElementById("play").textContent = playing ? "Pause" : "Start"; };
-  const setSize = (v) => { size = Math.max(30, Math.min(96, v)); document.documentElement.style.setProperty("--size", size + "px"); };
+  const setSize = (v) => { size = Math.max(32, Math.min(96, v)); document.documentElement.style.setProperty("--size", size + "px"); render(); };
   const restart = () => { y = 0; elapsed = 0; playing = false; document.getElementById("play").textContent = "Start"; document.getElementById("clock").textContent = "0:00"; render(); };
   document.getElementById("play").onclick = toggle;
+  document.getElementById("next").onclick = () => jump(1);
+  document.getElementById("prev").onclick = () => jump(-1);
   document.getElementById("faster").onclick = () => setSpeed(speed + 0.1);
   document.getElementById("slower").onclick = () => setSpeed(speed - 0.1);
   document.getElementById("big").onclick = () => setSize(size + 6);
   document.getElementById("small").onclick = () => setSize(size - 6);
   document.getElementById("mirror").onclick = () => { document.body.classList.toggle("mirror"); render(); };
-  document.getElementById("restart").onclick = restart;
   addEventListener("keydown", (e) => {
     if (e.code === "Space") { e.preventDefault(); toggle(); }
     if (e.key === "ArrowUp") setSpeed(speed + 0.1);
     if (e.key === "ArrowDown") setSpeed(speed - 0.1);
+    if (e.key === "ArrowRight") jump(1);
+    if (e.key === "ArrowLeft") jump(-1);
     if (e.key === "+" || e.key === "=") setSize(size + 6);
     if (e.key === "-") setSize(size - 6);
     if (e.key === "m" || e.key === "M") { document.body.classList.toggle("mirror"); render(); }
     if (e.key === "r" || e.key === "R") restart();
   });
-  addEventListener("wheel", (e) => { y = Math.max(0, y + e.deltaY); render(); }, { passive: true });
+  addEventListener("wheel", (e) => { y = Math.max(0, Math.min(max(), y + e.deltaY)); render(); }, { passive: true });
+  render();
 </script>
 </body>
 </html>
