@@ -44,7 +44,7 @@ export async function transcribe(file: File, lang: VoiceLang): Promise<{ text: s
       ...(mixed ? {} : { language: lang }),
       prompt:
         `The speaker is reporting an online money fraud in India, in ${mixed ? "English, Hindi or Hinglish" : `${name}, possibly mixed with English`}. ` +
-        `Write numbers as digits. Keep UPI IDs exact. Vocabulary: ${VOCABULARY}`,
+        `Write numbers as digits. Write UPI IDs, email addresses, phone numbers and app names in English letters exactly as typed, for example rahul.k@ybl, even when the rest is in another script. Vocabulary: ${VOCABULARY}`,
     });
     const logprobs = (res as { logprobs?: { logprob: number }[] }).logprobs;
     const confidence = logprobs?.length ? Math.exp(logprobs.reduce((s, l) => s + l.logprob, 0) / logprobs.length) : null;
@@ -178,7 +178,7 @@ export async function extractWithAI(text: string, today: string): Promise<Facts 
             "You read short spoken reports of online fraud in India (English, Hindi, Hinglish, Devanagari). " +
             "Return only facts the speaker actually said. Use null when a fact is missing; never guess. " +
             `Today is ${today}; resolve words like aaj, kal, parso into dates. ` +
-            "Amounts: convert hazaar, lakh, dedh, dhai into a number of rupees. Handles: UPI ID, phone number, account number or social profile, written exactly. " +
+            "Amounts: convert hazaar, lakh, dedh, dhai into a number of rupees. Handles: UPI ID, phone number, account number or social profile, always in Latin letters as they would be typed; if the transcript has one in another script, transliterate it (राहुल.के@ybl means rahul.k@ybl, के spoken as a letter is k). " +
             "payment_app: the app or channel the money left through, such as PhonePe, Google Pay, Paytm, Bank transfer, Card. platform: where the contact began, such as Telegram, WhatsApp, Phone call.",
         },
         { role: "user", content: text.slice(0, 4000) },

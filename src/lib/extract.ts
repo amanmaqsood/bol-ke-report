@@ -1,4 +1,5 @@
 import { findNumbers, tokenize, toAsciiDigits } from "./numbers";
+import { latinHandle } from "./translit";
 import type { Category, DayPart, Facts, ScamType, When } from "./types";
 
 // Rule-based reading of a spoken story. It runs on every request, with or
@@ -62,13 +63,20 @@ const TIME_CUES = new Set(["baje", "bje", "बजे", "am", "pm", "o'clock", "o
 /** Converts spoken UPI IDs: "rahul dot k at the rate ybl" becomes "rahul.k@ybl". */
 export function normaliseSpokenHandle(text: string): string {
   return text
-    .replace(/\s*(at\s?the\s?rate(\s?of)?|एट\s?द\s?रेट)\s*/gi, "@")
-    .replace(/(\w)\s+(dot|डॉट)\s+(\w)/gi, "$1.$3");
+    .replace(/\s*(at\s?the\s?rate(\s?of)?|एट\s?द\s?रेट|ऐट\s?द\s?रेट)\s*/giu, "@")
+    .replace(/([\p{L}\p{M}\d])\s+(dot|डॉट)\s+([\p{L}\p{M}\d])/giu, "$1.$3");
 }
 
 export function findHandle(text: string): string | undefined {
   const t = normaliseSpokenHandle(toAsciiDigits(text));
   const upi = t.match(/\b[a-z0-9][a-z0-9._-]{1,63}@[a-z]{2,30}\b(?!\.)/i);
+  if (upi && !/[\u0900-\u097F]\s*\.?\s*$/.test(t.slice(0, upi.index))) return upi[0].toLowerCase();
+  // A handle written partly in Devanagari, like "राहुल . के@ybl".
+  const deva = t.match(/([\p{L}\p{M}\d_-]+(?:\s*\.\s*[\p{L}\p{M}\d_-]+)*)\s*@\s*([\p{L}\p{M}]{2,30})/u);
+  if (deva) {
+    const h = latinHandle(`${deva[1]}@${deva[2]}`);
+    if (h) return h;
+  }
   if (upi) return upi[0].toLowerCase();
   const phone = t.replace(/(\d)[\s-](?=\d)/g, "$1").match(/(?:\+?91)?([6-9]\d{9})(?!\d)/);
   if (phone) return "+91 " + phone[1].slice(0, 5) + " " + phone[1].slice(5);

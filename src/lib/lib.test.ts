@@ -262,3 +262,17 @@ describe("urdu and assamese", () => {
     expect(parseIntent("নহয়").kind).toBe("no");
   });
 });
+
+import { latinHandle } from "./translit";
+
+describe("handles spoken in Hindi", () => {
+  it("turns Devanagari UPI IDs into Latin", () => {
+    expect(findHandle("PhonePe se राहुल . के@ybl ko bheje")).toBe("rahul.k@ybl");
+    expect(latinHandle("राहुल.के@वाईबीएल")).toBe("rahul.k@ybl");
+    expect(latinHandle("प्रिया.एस@okaxis")).toBe("priya.s@okaxis");
+    expect(findHandle("राहुल डॉट के एट द रेट ybl")).toBe("rahul.k@ybl");
+  });
+  it("still prefers a Latin handle", () => {
+    expect(findHandle("rahul.k@ybl ko bheje")).toBe("rahul.k@ybl");
+  });
+});

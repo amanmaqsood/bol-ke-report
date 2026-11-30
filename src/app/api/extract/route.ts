@@ -1,6 +1,7 @@
 import { rateLimited, tooMany } from "@/lib/rate";
 import { extractWithAI } from "@/lib/ai";
 import { extractFacts, mergeFacts } from "@/lib/extract";
+import { isAsciiHandle, latinHandle } from "@/lib/translit";
 import { redactSecrets } from "@/lib/sensitive";
 import type { Facts } from "@/lib/types";
 
@@ -30,6 +31,8 @@ export async function POST(req: Request) {
     if (rules.scamType && (!model.scamType || model.scamType === "other")) facts.scamType = rules.scamType;
     if (rules.app && rules.app !== "UPI") facts.app = rules.app;
   }
+  // UPI IDs are always Latin letters. Convert a Devanagari one, or drop it so the app asks again.
+  if (facts.handle && !isAsciiHandle(facts.handle)) facts.handle = latinHandle(facts.handle);
   const cap = (v?: string) => (v ? v.charAt(0).toUpperCase() + v.slice(1) : v);
   facts.platform = cap(facts.platform);
   facts.app = cap(facts.app);

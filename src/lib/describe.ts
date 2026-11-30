@@ -75,6 +75,8 @@ export function spokenRupees(n: number, lang: Lang) {
 
 /** UPI IDs are spelled out so a misheard letter is caught. */
 export function spellHandle(h: string, lang: Lang) {
+  // Only Latin handles are spelled out; anything else is shown as it is.
+  if (!/^[\x20-\x7E]+$/.test(h)) return h;
   const dot = lang === "hi" ? "डॉट" : "dot";
   const spell = (s: string) =>
     s
